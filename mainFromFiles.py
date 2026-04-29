@@ -104,13 +104,13 @@ def main(args):
         signals = signals[:, start:start + dur]
 
 
-    # coords_gps = np.array([[52.15685, 4.482944], [52.15666, 4.483084]]) # vincent google maps
-    coords_gps = np.array([[52.15664027,  4.48260264], [52.1569793,  4.4823314]]) # distance according to GPS log from AudioMoth DevBoards
+    coords_gps = np.array([[52.15685, 4.482944], [52.15666, 4.483084]]) # vincent google maps
+    # coords_gps = np.array([[52.15664027,  4.48260264], [52.1569793,  4.4823314]]) # distance according to GPS log from AudioMoth DevBoards
 
     # coords_gps = np.array([ [13.58305687, 48.96896974],[13.58310496, 48.96924433]]) # Bavarian forest test
 
     micPos = gps_to_local(coords_gps)
-
+    # micPos = np.array([[20.0, 20.0], [42.5, 20.0]]) # dummy geometry for testing
     # Filter signals if desired
     if args.denoise:
         signals = nr.reduce_noise(y=signals, sr=fs)
@@ -264,18 +264,18 @@ def main(args):
         axis=1,
     )
 
-    valid_mask = build_pair_band_reliability_mask(
-        signalsSTFT,
-        W,
-        iu,
-        ju,
-        pair_mode="min",
-        energy_threshold_mode="percentile",
-        energy_percentile=0.0,
-        coherence_threshold_mode="percentile",
-        coherence_percentile=0.0,
-        combine_mode="and",
-    )
+    # valid_mask = build_pair_band_reliability_mask(
+    #     signalsSTFT,
+    #     W,
+    #     iu,
+    #     ju,
+    #     pair_mode="min",
+    #     energy_threshold_mode="percentile",
+    #     energy_percentile=0.0,
+    #     coherence_threshold_mode="percentile",
+    #     coherence_percentile=0.0,
+    #     combine_mode="and",
+    # )
 
     # -----------------------------
     # Matching pursuit parameters (in samples)
@@ -299,7 +299,7 @@ def main(args):
         frameSize=frameSize,
         hop=hop,
         B=B_extract,
-        valid_mask=valid_mask,
+        # valid_mask=valid_mask,
         taper_hz=0.0,
         normalize=True,
         abs_val=True,
@@ -599,7 +599,7 @@ if __name__ == "__main__":
     parser.add_argument("--nSources", type=int, default=None)
 
     # Filtering
-    parser.add_argument("--denoise", type=bool, default=False)  # Hz
+    parser.add_argument("--denoise", type=bool, default=False)
     parser.add_argument("--lowfreq", type=int, default=100)  # Hz
     parser.add_argument("--highfreq", type=int, default=10000)  # Hz
 
@@ -609,7 +609,7 @@ if __name__ == "__main__":
 
     # Sub-band / history
     parser.add_argument("--Omega_size", type=int, default=800)         # Hz
-    parser.add_argument("--historyTime", type=float, default=2.0)      # seconds
+    parser.add_argument("--historyTime", type=float, default=3.0)      # seconds
     parser.add_argument("--historyOverlap", type=float, default=0.5)   # fraction between local history windows
     parser.add_argument("--analysisTime", type=float, default=30.0)     # seconds; use None to analyze until EOF
     parser.add_argument("--startTime", type=float, default=0)         # seconds
