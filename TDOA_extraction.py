@@ -17,7 +17,7 @@ Pipeline:
 # Frequency band construction
 # ============================================================
 
-def build_frequency_bands(fs, nfft, fmax, omega_size_hz, overlap_hz):
+def build_frequency_bands(fs, nfft, fmin, fmax, omega_size_hz, overlap_hz):
     """
     Build overlapping frequency-band index sets for sub-band processing.
 
@@ -55,11 +55,14 @@ def build_frequency_bands(fs, nfft, fmax, omega_size_hz, overlap_hz):
     if step_bins <= 0:
         raise ValueError("overlap_hz too large: step_bins <= 0.")
 
+    min_bin = int(np.floor(fmin / df))
+
     max_bin = int(np.floor(fmax / df))
     max_bin = min(max_bin, F - 1)
 
+
     Omega_list = []
-    start_bin = 0
+    start_bin = min_bin
     while start_bin <= max_bin:
         end_bin = min(start_bin + omega_bins, max_bin + 1)
         if end_bin > start_bin:
@@ -670,17 +673,59 @@ def extract_subband_tdoas_windowed_search(
     lags = np.arange(-global_max_tdoa, global_max_tdoa + 1, dtype=int)
     return obs_tau, obs_band, obs_frame, lags
 
-def fast_xcorr_short_in_long(x_ref, y_search, lag_min, maxlag, eps=1e-12):
-    """
-    Correlate short x_ref against all valid length-L windows inside y_search.
+# def fast_xcorr_short_in_long(x_ref, y_search, lag_min, maxlag, eps=1e-12):
+#     """
+#     Correlate short x_ref against all valid length-L windows inside y_search.
+#
+#     Returns scores indexed by lag where lag means:
+#         lag = (start index of y window) - (start index of x window)
+#
+#     IMPORTANT:
+#     This raw lag has the opposite sign of your pipeline convention
+#     tau_ij = tof_i - tof_j, so the caller should negate it.
+#     """
+#     x_ref = np.asarray(x_ref, dtype=np.float32)
+#     y_search = np.asarray(y_search, dtype=np.float32)
+#
+#     L = len(x_ref)
+#     M = len(y_search)
+#
+#     if M < L:
+#         return np.zeros(0, dtype=np.float32), np.zeros(0, dtype=int)
+#
+#     # Reverse x so convolution gives sliding correlation
+#     xr = x_ref[::-1]
+#
+#     nfft = 1
+#     while nfft < M + L - 1:
+#         nfft *= 2
+#
+#     X = np.fft.rfft(xr, n=nfft)
+#     Y = np.fft.rfft(y_search, n=nfft)
+#     conv = np.fft.irfft(X * Y, n=nfft)
+#
+#     # Valid windows: y[k:k+L], k = 0 ... M-L
+#     scores = conv[L-1 : L-1 + (M - L + 1)]
+#
+#     lags = lag_min + np.arange(M - L + 1, dtype=int)
+#
+#     valid = (lags >= -maxlag) & (lags <= maxlag)
+#     return scores[valid].astype(np.float32), lags[valid]
 
-    Returns scores indexed by lag where lag means:
-        lag = (start index of y window) - (start index of x window)
-
-    IMPORTANT:
-    This raw lag has the opposite sign of your pipeline convention
-    tau_ij = tof_i - tof_j, so the caller should negate it.
+def fast_xcorr_short_in_long(
+    x_ref,
+    y_search,
+    lag_min,
+    maxlag,
+    eps=1e-12,
+):
     """
+    Sliding normalized cross-correlation (PHAT-like but valid for short-in-long).
+
+    Returns scores indexed by lag:
+        lag = start(y_window) - start(x_ref)
+    """
+
     x_ref = np.asarray(x_ref, dtype=np.float32)
     y_search = np.asarray(y_search, dtype=np.float32)
 
@@ -690,23 +735,41 @@ def fast_xcorr_short_in_long(x_ref, y_search, lag_min, maxlag, eps=1e-12):
     if M < L:
         return np.zeros(0, dtype=np.float32), np.zeros(0, dtype=int)
 
-    # Reverse x so convolution gives sliding correlation
+    # --- FFT-based numerator (same as before)
     xr = x_ref[::-1]
 
     nfft = 1
     while nfft < M + L - 1:
-        nfft *= 2
+        nfft <<= 1
 
     X = np.fft.rfft(xr, n=nfft)
     Y = np.fft.rfft(y_search, n=nfft)
     conv = np.fft.irfft(X * Y, n=nfft)
 
-    # Valid windows: y[k:k+L], k = 0 ... M-L
     scores = conv[L-1 : L-1 + (M - L + 1)]
+
+    # --- denominator (energy normalization)
+    # ||x||
+    x_norm = np.sqrt(np.sum(x_ref ** 2))
+
+    # ||y_window|| using cumulative sum
+    y2 = y_search ** 2
+    csum = np.cumsum(y2)
+
+    # sliding window energy
+    win_energy = csum[L-1:].copy()
+    if L < M:
+        win_energy[1:] -= csum[:-L]
+
+    y_norm = np.sqrt(np.maximum(win_energy, 0.0))
+
+    # normalize
+    scores = scores / (x_norm * y_norm + eps)
 
     lags = lag_min + np.arange(M - L + 1, dtype=int)
 
     valid = (lags >= -maxlag) & (lags <= maxlag)
+
     return scores[valid].astype(np.float32), lags[valid]
 
 def build_fullband_rfft_mask(freqs_full, f_lo, f_hi, taper_hz=0.0):

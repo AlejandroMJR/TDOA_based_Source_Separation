@@ -127,7 +127,7 @@ def savefig(fig, path_no_ext, *, save_pdf=True, save_png=False, dpi=300, close=T
     if close:
         plt.close(fig)
 
-def plot_room(micPos, srcPos, roomDims, ax=None,
+def plot_room(micPos, srcPos, ax=None,
               mic_label="Microphones", src_label="Sources",
               mic_color="green", src_color="black",
               mic_marker="o", src_marker="x",
@@ -158,12 +158,9 @@ def plot_room(micPos, srcPos, roomDims, ax=None,
         _, ax = plt.subplots(figsize=(6, 6))
 
     # Room bounds
-    if np.isscalar(roomDims):
-        xlim = (0.0, float(roomDims))
-        ylim = (0.0, float(roomDims))
-    else:
-        xlim = (0.0, float(roomDims[0]))
-        ylim = (0.0, float(roomDims[1]))
+    xlim = np.mean(micPos[:, 0]) * 2
+    ylim = np.mean(micPos[:, 1]) * 2
+
 
     # Microphones
     ax.scatter(
@@ -267,10 +264,9 @@ def plot_tdoa_hyperbola(m0, m1, tdoa,
 # Band-support histogram plots
 # ============================================================
 
-def plot_tdoa_peak_band_histograms_three_pairs(
+def plot_tdoa_peak_band_histograms_pairs(
     tdoas_hat_pairs,
     pair_left,
-    pair_mid,
     pair_right,
     n_bands,
     band_freqs=None,
@@ -308,10 +304,9 @@ def plot_tdoa_peak_band_histograms_three_pairs(
         return info.get("peaks", [])
 
     peaks_L = _get_peaks(pair_left)
-    peaks_M = _get_peaks(pair_mid)
     peaks_R = _get_peaks(pair_right)
 
-    n_rows = max(len(peaks_L), len(peaks_M), len(peaks_R))
+    n_rows = max(len(peaks_L), len(peaks_R))
     if n_rows == 0:
         raise ValueError("No peaks found for the provided microphone pairs.")
 
@@ -362,11 +357,11 @@ def plot_tdoa_peak_band_histograms_three_pairs(
                 bbox=dict(facecolor="white", edgecolor="none", alpha=0.75, pad=2.5),
             )
 
-        pairs = [pair_left, pair_mid, pair_right]
-        peaks_all = [peaks_L, peaks_M, peaks_R]
+        pairs = [pair_left, pair_right]
+        peaks_all = [peaks_L, peaks_R]
 
         for k in range(n_rows):
-            for col in range(3):
+            for col in range(2):
                 ax = axes[k, col]
                 pair = pairs[col]
                 peaks = peaks_all[col]
@@ -382,7 +377,6 @@ def plot_tdoa_peak_band_histograms_three_pairs(
 
         # Column titles
         axes[0, 0].set_title(f"Pair {pair_left}")
-        axes[0, 1].set_title(f"Pair {pair_mid}")
         axes[0, 2].set_title(f"Pair {pair_right}")
 
         # x labels only at bottom row
@@ -447,8 +441,6 @@ def plot_sources_hyperbolas(
                 tdoa=tau,
                 fs=fs,
                 c=c,
-                xlim=(0, env_size),
-                ylim=(0, env_size),
                 ax=ax,
                 color=col,
                 linewidths=linewidth,
@@ -468,7 +460,7 @@ def plot_sources_hyperbolas(
     return ax
 
 
-def plot_truth_vs_estimates(micPos, srcPos, estPos, roomDims, ax=None):
+def plot_truth_vs_estimates(micPos, srcPos, estPos, ax=None):
     """
     Plot microphones, true sources, and estimated sources.
     """
@@ -479,9 +471,9 @@ def plot_truth_vs_estimates(micPos, srcPos, estPos, roomDims, ax=None):
         _, ax = plt.subplots(figsize=(8, 8))
 
     if srcPos is None:
-        plot_room(micPos, np.zeros((0, 2)), roomDims, ax=ax)
+        plot_room(micPos, np.zeros((0, 2)), ax=ax)
     else:
-        plot_room(micPos, srcPos, roomDims, ax=ax)
+        plot_room(micPos, srcPos, ax=ax)
 
     if estPos.size > 0:
         colors = plt.cm.tab10(np.linspace(0, 1, len(estPos)))
@@ -507,7 +499,6 @@ def plot_all_pairs_hyperbolas(
     tdoas_hat_pairs,
     micPos,
     fs,
-    env_size,
     srcPos=None,
     ax=None,
     c=343.0,
@@ -538,9 +529,9 @@ def plot_all_pairs_hyperbolas(
 
     # Plot microphones and (optionally) true sources
     if srcPos is None:
-        plot_room(micPos, np.zeros((0, 2)), env_size, ax=ax)
+        plot_room(micPos, np.zeros((0, 2)), ax=ax)
     else:
-        plot_room(micPos, srcPos, env_size, ax=ax)
+        plot_room(micPos, srcPos, ax=ax)
 
     pair_keys = list(tdoas_hat_pairs.keys())
     if color_by == "pair":
@@ -565,8 +556,6 @@ def plot_all_pairs_hyperbolas(
                 tdoa=tau,
                 fs=fs,
                 c=c,
-                xlim=(0, env_size),
-                ylim=(0, env_size),
                 ax=ax,
                 color=(cols[idx] if color_by == "pair" else None),
                 linewidths=linewidth,
@@ -911,6 +900,38 @@ def build_source_tf_maps(
         source_maps.append(tf_map)
 
     return source_maps
+
+def build_tdoa_color_map(sources, max_tdoa, cmap_name="rainbow"):
+    if not sources:
+        return {}, np.array([]), None, None
+    source_taus = []
+    for src in sources:
+        members = src.get("members", [])
+        if len(members) == 0:
+            source_taus.append(0.0)
+            continue
+        # Use the first member TDOA by default
+        tau = float(members[0].get("tau", 0.0))
+        source_taus.append(tau)
+    source_taus = np.asarray(source_taus, dtype=float)
+    norm = plt.Normalize(vmin=-float(max_tdoa), vmax=float(max_tdoa))
+    cmap = plt.get_cmap(cmap_name)
+    cid2color = {
+        cid: cmap(norm(source_taus[cid]))
+        for cid in range(len(source_taus))
+    }
+    return cid2color, source_taus, norm, cmap
+
+
+def add_tdoa_colorbar(fig, ax, norm, cmap, label="Mean source TDOA (samples)", pad=0.015, fraction=0.035):
+    if norm is None or cmap is None:
+        return None
+
+    sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
+    sm.set_array([])
+    cbar = fig.colorbar(sm, ax=ax, pad=pad, fraction=fraction)
+    cbar.set_label(label)
+    return cbar
 
 def gps_to_local(coords):
     lat0 = coords[:,0].mean()
