@@ -391,6 +391,49 @@ def plot_tdoa_peak_band_histograms_pairs(
 
     return fig
 
+def plot_tdoa_peak_band_histograms_pairs_windowed(
+    tdoas_hat_pairs_by_window,
+    sources,
+    win_idx,
+    pair_left=(0, 1),
+    pair_right=(1, 0),
+    n_bands=None,
+    base_font=24,
+    tick_step=15,
+):
+    if win_idx not in tdoas_hat_pairs_by_window:
+        return None
+
+    tdoas_hat_pairs_win = tdoas_hat_pairs_by_window[win_idx]
+    if len(tdoas_hat_pairs_win) == 0:
+        return None
+
+    sources_win = []
+    for src in sources:
+        if src.get("history_window_idx", None) != win_idx:
+            continue
+
+        src_copy = dict(src)
+        members_copy = []
+        for m in src.get("members", []):
+            m_copy = dict(m)
+            if "pair" in m_copy and len(m_copy["pair"]) >= 2:
+                m_copy["pair"] = tuple(m_copy["pair"][:2])
+            members_copy.append(m_copy)
+
+        src_copy["members"] = members_copy
+        sources_win.append(src_copy)
+
+    return plot_tdoa_peak_band_histograms_pairs(
+        tdoas_hat_pairs_win,
+        pair_left=pair_left,
+        pair_right=pair_right,
+        n_bands=n_bands,
+        sources=sources_win,
+        base_font=base_font,
+        tick_step=tick_step,
+    )
+
 
 # ============================================================
 # Hyperbola plots

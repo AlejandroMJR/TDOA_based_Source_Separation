@@ -63,34 +63,31 @@ def main(args):
     # ---------------------------
     # Load data (Use this as example)
     # ---------------------------
-    # fs = 32000
+    fs = 32000
     # aud26, _ = librosa.load("/Users/alejandro/Documents/PhD/Data/VizinaGPSDataFirstTest/Vizina_rec/AUD26/245AAA0563FBE586_20260311_073500_SYNC.WAV", sr=fs)
-    # aud27, _ = librosa.load("/Users/alejandro/Documents/PhD/Data/VizinaGPSDataFirstTest/Vizina_rec/AUD27/249C6006641FC215_20260311_073500_SYNC.WAV", sr=fs)
+    aud27, _ = librosa.load("/Users/alejandro/Documents/PhD/Data/VizinaGPSDataFirstTest/Vizina_rec/AUD27/249C6006641FC215_20260311_073500_SYNC.WAV", sr=fs)
     # aud28, _ = librosa.load("/Users/alejandro/Documents/PhD/Data/VizinaGPSDataFirstTest/Vizina_rec/AUD28/2453AC0564201551_20260311_073500_SYNC.WAV", sr=fs)
-    # aud29, _ = librosa.load("/Users/alejandro/Documents/PhD/Data/VizinaGPSDataFirstTest/Vizina_rec/AUD29/24E1440163FBE4DB_20260311_073500_SYNC.WAV", sr=fs)
+    aud29, _ = librosa.load("/Users/alejandro/Documents/PhD/Data/VizinaGPSDataFirstTest/Vizina_rec/AUD29/24E1440163FBE4DB_20260311_073500.WAV", sr=fs)
     # aud30, _ = librosa.load("/Users/alejandro/Documents/PhD/Data/VizinaGPSDataFirstTest/Vizina_rec/AUD30/245AAA0563FBE51D_20260311_073500_SYNC.WAV", sr=fs)
     #
-    # signals = np.stack([aud26, aud27 ], axis=0)
-    # start = 24330000
-    # dur = int(args.historyTime * fs)
-    # signals = signals[:, start:start + dur]
+    signals = np.stack([aud27, aud29 ], axis=0)
 
-    # coords_gps = np.array([
-    #     [49.8399506, 14.0997564],
-    #     [49.8396086, 14.0996661],
+    coords_gps = np.array([
+        # [49.8399506, 14.0997564],
+        [49.8396086, 14.0996661],
         # [49.8392744, 14.1002700],
-    #     [49.8395239, 14.0991978],
+        [49.8395239, 14.0991978],
     #     [49.8392422, 14.0991011]
-    # ])  # Vizina test 1
+    ])  # Vizina test 1
 
     # # Vincent example
-    fs = 48000
-    signal1, _ = librosa.load("/Users/alejandro/Documents/PhD/Data/VincentExample/243B1F08641FDBB4_20250615_004500.WAV", sr=fs)
-    signal2, _ = librosa.load("/Users/alejandro/Documents/PhD/Data/VincentExample/24E1440163FBED2C_20250615_024500.WAV", sr=fs)
+    # fs = 48000
+    # signal1, _ = librosa.load("/Users/alejandro/Documents/PhD/Data/VincentExample/243B1F08641FDBB4_20250606_073000.WAV", sr=fs)
+    # signal2, _ = librosa.load("/Users/alejandro/Documents/PhD/Data/VincentExample/24E1440163FBED2C_20250606_093000.WAV", sr=fs)
     # signal1, _ = librosa.load("/Users/alejandro/Documents/PhD/Data/BavarianForestFirstCollection/Audiomoth9/20260405/20260405_044000.WAV", sr=fs)
     # signal2, _ = librosa.load("/Users/alejandro/Documents/PhD/Data/BavarianForestFirstCollection/Audiomoth14/20260405/20260405_044000.WAV", sr=fs)
     #
-    signals = np.stack([signal1, signal2], axis=0)
+    # signals = np.stack([signal1, signal2], axis=0)
 
     # `analysisTime` controls the duration of audio loaded/analyzed.
     # `historyTime` controls how many STFT frames are used later when building
@@ -104,7 +101,7 @@ def main(args):
         signals = signals[:, start:start + dur]
 
 
-    coords_gps = np.array([[52.15685, 4.482944], [52.15666, 4.483084]]) # vincent google maps
+    # coords_gps = np.array([[52.15685, 4.482944], [52.15666, 4.483084]]) # vincent google maps
     # coords_gps = np.array([[52.15664027,  4.48260264], [52.1569793,  4.4823314]]) # distance according to GPS log from AudioMoth DevBoards
 
     # coords_gps = np.array([ [13.58305687, 48.96896974],[13.58310496, 48.96924433]]) # Bavarian forest test
@@ -147,7 +144,7 @@ def main(args):
     # -----------------------------
     # Plot reference spectrogram
     # -----------------------------
-    mic_ref = 0
+    mic_ref = 1
     nperseg_vis = 1024
     noverlap_vis = nperseg_vis // 2
     nfft_vis = nperseg_vis
@@ -493,12 +490,12 @@ def main(args):
         color_tdoa_max = int(np.max(pair_max_tdoa))
         color_tdoa_max = int(np.max(pair_max_tdoa))
 
-        cid2color, source_taus, tdoa_norm, tdoa_cmap = build_tdoa_color_map(
-            sources,
-            max_tdoa=color_tdoa_max,
-            cmap_name="rainbow",
-        )
-
+        # cid2color, source_taus, tdoa_norm, tdoa_cmap = build_tdoa_color_map(
+        #     sources,
+        #     max_tdoa=color_tdoa_max,
+        #     cmap_name="rainbow",
+        # )
+        cid2color = build_cluster_color_map(sources)
         source_maps = build_source_tf_maps(
             sources,
             tdoas_hat_pairs_projected,
@@ -545,17 +542,17 @@ def main(args):
             nperseg=nperseg_vis,
             noverlap=noverlap_vis,
             nfft=nfft_vis,
-            alpha=0.45,
+            alpha=0.3,
             cmap="gray_r",
             title="Recorder 0 spectrogram with projected source regions",
         )
-        add_tdoa_colorbar(
-            fig,
-            ax,
-            norm=tdoa_norm,
-            cmap=tdoa_cmap,
-            label="Source TDOA (samples)"
-        )
+        # add_tdoa_colorbar(
+        #     fig,
+        #     ax,
+        #     norm=tdoa_norm,
+        #     cmap=tdoa_cmap,
+        #     label="Source TDOA (samples)"
+        # )
 
         savefig(fig, f"{fig_dir}/spectrogram_highres_projected_clusters",
                 save_pdf=True, save_png=False, close=not args.show_plots)
@@ -609,10 +606,10 @@ if __name__ == "__main__":
 
     # Sub-band / history
     parser.add_argument("--Omega_size", type=int, default=800)         # Hz
-    parser.add_argument("--historyTime", type=float, default=3.0)      # seconds
-    parser.add_argument("--historyOverlap", type=float, default=0.5)   # fraction between local history windows
-    parser.add_argument("--analysisTime", type=float, default=30.0)     # seconds; use None to analyze until EOF
-    parser.add_argument("--startTime", type=float, default=0)         # seconds
+    parser.add_argument("--historyTime", type=float, default=20.0)      # seconds
+    parser.add_argument("--historyOverlap", type=float, default=0.)   # fraction between local history windows
+    parser.add_argument("--analysisTime", type=float, default=20.0)     # seconds; use None to analyze until EOF
+    parser.add_argument("--startTime", type=float, default=60*2 + 24)         # seconds
 
     # Plotting / output
     parser.add_argument("--clean_figures", type=int, default=1)
@@ -622,10 +619,10 @@ if __name__ == "__main__":
     parser.add_argument("--base_font", type=int, default=24)
     parser.add_argument("--tick_step", type=int, default=15)
 
-    parser.add_argument("--save_pair_histograms", type=int, default=0)
+    parser.add_argument("--save_pair_histograms", type=int, default=1)
     parser.add_argument("--plot_all_hyperbolas", type=int, default=1)
     parser.add_argument("--plot_projected_clusters", type=int, default=1)
-    parser.add_argument("--plot_three_pair_bands", type=int, default=0)
+    parser.add_argument("--plot_three_pair_bands", type=int, default=1)
     parser.add_argument("--plot_final_overlay", type=int, default=1)
 
     args = parser.parse_args()
