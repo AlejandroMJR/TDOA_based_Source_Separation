@@ -1,0 +1,2728 @@
+{
+  "config_name": "frameSize_2048__Omega_size_800__Qn_100__hist_sigma_20p0__mask_power_1__environmentSize_50p0__nSources_4__noisePower_60p0__cosine_thresh_0p8__tol_factor_1p0",
+  "config_dir": "Results/sweep12/frameSize_2048__Omega_size_800__Qn_100__hist_sigma_20p0__mask_power_1__environmentSize_50p0__nSources_4__noisePower_60p0__cosine_thresh_0p8__tol_factor_1p0",
+  "changed_params": {
+    "frameSize": 2048,
+    "Omega_size": 800,
+    "Qn": 100,
+    "hist_sigma": 20.0,
+    "mask_power": 1,
+    "environmentSize": 50.0,
+    "nSources": 4,
+    "noisePower": 60.0,
+    "cosine_thresh": 0.8,
+    "tol_factor": 1.0
+  },
+  "full_params": {
+    "sourcePower": 80.0,
+    "denoise": 0,
+    "lowfreq": null,
+    "highfreq": 12000,
+    "cosine_thresh": 0.8,
+    "Qn": 100,
+    "hist_sigma": 20.0,
+    "hist_subtract_median": 1
+  },
+  "base_seed": 0,
+  "n_runs": 30,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "elapsed_time": 170.32122898101807,
+  "runs": [
+    {
+      "run_idx": 0,
+      "seed": 0,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.3474040031433105,
+      "sep_detections": [
+        [
+          {
+            "common_name": "European Goldfinch",
+            "scientific_name": "Carduelis carduelis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.961168646812439,
+            "label": "Carduelis carduelis_European Goldfinch"
+          }
+        ],
+        [
+          {
+            "common_name": "Oriental Skylark",
+            "scientific_name": "Alauda gulgula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.6027006506919861,
+            "label": "Alauda gulgula_Oriental Skylark"
+          }
+        ],
+        [
+          {
+            "common_name": "Bobolink",
+            "scientific_name": "Dolichonyx oryzivorus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.2897970378398895,
+            "label": "Dolichonyx oryzivorus_Bobolink"
+          }
+        ],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.10544821619987488,
+            "label": "Sturnus vulgaris_European Starling"
+          },
+          {
+            "common_name": "Bluethroat",
+            "scientific_name": "Luscinia svecica",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1013464704155922,
+            "label": "Luscinia svecica_Bluethroat"
+          }
+        ],
+        [
+          {
+            "common_name": "Oriental Skylark",
+            "scientific_name": "Alauda gulgula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.4197577238082886,
+            "label": "Alauda gulgula_Oriental Skylark"
+          },
+          {
+            "common_name": "Red Avadavat",
+            "scientific_name": "Amandava amandava",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.11767804622650146,
+            "label": "Amandava amandava_Red Avadavat"
+          }
+        ]
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "European Goldfinch",
+            "scientific_name": "Carduelis carduelis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.24516193568706512,
+            "label": "Carduelis carduelis_European Goldfinch"
+          }
+        ],
+        [
+          {
+            "common_name": "European Goldfinch",
+            "scientific_name": "Carduelis carduelis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.7633957266807556,
+            "label": "Carduelis carduelis_European Goldfinch"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC987453 - Great Tit - Parus major.wav",
+        "XC883327 - European Goldfinch - Carduelis carduelis.wav",
+        "XC1133513 - Tree Pipit - Anthus trivialis.wav",
+        "XC786652 - Eurasian Nuthatch - Sitta europaea.wav"
+      ]
+    },
+    {
+      "run_idx": 1,
+      "seed": 1,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.7391321659088135,
+      "sep_detections": [
+        [
+          {
+            "common_name": "Eurasian Nuthatch",
+            "scientific_name": "Sitta europaea",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.37974750995635986,
+            "label": "Sitta europaea_Eurasian Nuthatch"
+          }
+        ],
+        [
+          {
+            "common_name": "Great Tit",
+            "scientific_name": "Parus major",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.8538239002227783,
+            "label": "Parus major_Great Tit"
+          },
+          {
+            "common_name": "Forest Wagtail",
+            "scientific_name": "Dendronanthus indicus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.12928998470306396,
+            "label": "Dendronanthus indicus_Forest Wagtail"
+          },
+          {
+            "common_name": "Black-headed Bunting",
+            "scientific_name": "Emberiza melanocephala",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.12589070200920105,
+            "label": "Emberiza melanocephala_Black-headed Bunting"
+          }
+        ],
+        []
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Great Tit",
+            "scientific_name": "Parus major",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.4676826298236847,
+            "label": "Parus major_Great Tit"
+          },
+          {
+            "common_name": "Eurasian Nuthatch",
+            "scientific_name": "Sitta europaea",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.13552622497081757,
+            "label": "Sitta europaea_Eurasian Nuthatch"
+          }
+        ],
+        [
+          {
+            "common_name": "Semicollared Flycatcher",
+            "scientific_name": "Ficedula semitorquata",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.2784636616706848,
+            "label": "Ficedula semitorquata_Semicollared Flycatcher"
+          },
+          {
+            "common_name": "Eurasian Nuthatch",
+            "scientific_name": "Sitta europaea",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.10560178756713867,
+            "label": "Sitta europaea_Eurasian Nuthatch"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC987453 - Great Tit - Parus major.wav",
+        "XC786652 - Eurasian Nuthatch - Sitta europaea.wav",
+        "XC1133513 - Tree Pipit - Anthus trivialis.wav",
+        "2 - Yellowhammer - Emberiza citrinella.wav"
+      ]
+    },
+    {
+      "run_idx": 2,
+      "seed": 2,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.772119045257568,
+      "sep_detections": [
+        [
+          {
+            "common_name": "European Goldfinch",
+            "scientific_name": "Carduelis carduelis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.9923233985900879,
+            "label": "Carduelis carduelis_European Goldfinch"
+          }
+        ],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.10133582353591919,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.18610040843486786,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ],
+        [
+          {
+            "common_name": "Plain Prinia",
+            "scientific_name": "Prinia inornata",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.12299948185682297,
+            "label": "Prinia inornata_Plain Prinia"
+          }
+        ],
+        [
+          {
+            "common_name": "European Goldfinch",
+            "scientific_name": "Carduelis carduelis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.9407491087913513,
+            "label": "Carduelis carduelis_European Goldfinch"
+          }
+        ],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.11820923537015915,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ]
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "European Goldfinch",
+            "scientific_name": "Carduelis carduelis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.5007568001747131,
+            "label": "Carduelis carduelis_European Goldfinch"
+          }
+        ],
+        [
+          {
+            "common_name": "European Goldfinch",
+            "scientific_name": "Carduelis carduelis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.5593040585517883,
+            "label": "Carduelis carduelis_European Goldfinch"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC1043831 - European Robin - Erithacus rubecula.wav",
+        "XC883327 - European Goldfinch - Carduelis carduelis.wav",
+        "2 - Yellowhammer - Emberiza citrinella.wav",
+        "XC1097724 - Goldcrest - Regulus regulus.wav"
+      ]
+    },
+    {
+      "run_idx": 3,
+      "seed": 3,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 6.131573915481567,
+      "sep_detections": [
+        [
+          {
+            "common_name": "Eurasian Blackbird",
+            "scientific_name": "Turdus merula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.5801001787185669,
+            "label": "Turdus merula_Eurasian Blackbird"
+          }
+        ],
+        [
+          {
+            "common_name": "Eurasian Golden Oriole",
+            "scientific_name": "Oriolus oriolus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1389317810535431,
+            "label": "Oriolus oriolus_Eurasian Golden Oriole"
+          }
+        ],
+        [
+          {
+            "common_name": "Oriental Skylark",
+            "scientific_name": "Alauda gulgula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.22043198347091675,
+            "label": "Alauda gulgula_Oriental Skylark"
+          }
+        ],
+        [],
+        [],
+        []
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Eurasian Blackbird",
+            "scientific_name": "Turdus merula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.4427701532840729,
+            "label": "Turdus merula_Eurasian Blackbird"
+          },
+          {
+            "common_name": "Andean Slaty Thrush",
+            "scientific_name": "Turdus nigriceps",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.36038368940353394,
+            "label": "Turdus nigriceps_Andean Slaty Thrush"
+          }
+        ],
+        [
+          {
+            "common_name": "Goldcrest",
+            "scientific_name": "Regulus regulus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.2850916385650635,
+            "label": "Regulus regulus_Goldcrest"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC1133513 - Tree Pipit - Anthus trivialis.wav",
+        "XC991795 - Common Blackbird - Turdus merula.wav",
+        "XC1097724 - Goldcrest - Regulus regulus.wav",
+        "XC1043831 - European Robin - Erithacus rubecula.wav"
+      ]
+    },
+    {
+      "run_idx": 4,
+      "seed": 4,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.773849010467529,
+      "sep_detections": [
+        [],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.6005749106407166,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ],
+        [
+          {
+            "common_name": "Rufous-tailed Lark",
+            "scientific_name": "Ammomanes phoenicura",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.15197604894638062,
+            "label": "Ammomanes phoenicura_Rufous-tailed Lark"
+          },
+          {
+            "common_name": "Pied Avocet",
+            "scientific_name": "Recurvirostra avosetta",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1406244933605194,
+            "label": "Recurvirostra avosetta_Pied Avocet"
+          }
+        ],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.22897642850875854,
+            "label": "Sturnus vulgaris_European Starling"
+          },
+          {
+            "common_name": "Jungle Bush-Quail",
+            "scientific_name": "Perdicula asiatica",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.2231086641550064,
+            "label": "Perdicula asiatica_Jungle Bush-Quail"
+          }
+        ],
+        [],
+        [
+          {
+            "common_name": "Rufous-tailed Lark",
+            "scientific_name": "Ammomanes phoenicura",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.3264457583427429,
+            "label": "Ammomanes phoenicura_Rufous-tailed Lark"
+          },
+          {
+            "common_name": "Jungle Bush-Quail",
+            "scientific_name": "Perdicula asiatica",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1741810142993927,
+            "label": "Perdicula asiatica_Jungle Bush-Quail"
+          },
+          {
+            "common_name": "Black-winged Kite",
+            "scientific_name": "Elanus caeruleus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.13506987690925598,
+            "label": "Elanus caeruleus_Black-winged Kite"
+          }
+        ],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.14502841234207153,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ]
+      ],
+      "original_detections": [
+        [],
+        [
+          {
+            "common_name": "Collared Sunbird",
+            "scientific_name": "Hedydipna collaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.24577634036540985,
+            "label": "Hedydipna collaris_Collared Sunbird"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC991795 - Common Blackbird - Turdus merula.wav",
+        "XC1133513 - Tree Pipit - Anthus trivialis.wav",
+        "XC786652 - Eurasian Nuthatch - Sitta europaea.wav",
+        "XC883327 - European Goldfinch - Carduelis carduelis.wav"
+      ]
+    },
+    {
+      "run_idx": 5,
+      "seed": 5,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 6.06212592124939,
+      "sep_detections": [
+        [
+          {
+            "common_name": "Oriental Skylark",
+            "scientific_name": "Alauda gulgula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.3062901198863983,
+            "label": "Alauda gulgula_Oriental Skylark"
+          }
+        ],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.27796265482902527,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ],
+        [],
+        []
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Goldcrest",
+            "scientific_name": "Regulus regulus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.15133854746818542,
+            "label": "Regulus regulus_Goldcrest"
+          }
+        ],
+        [
+          {
+            "common_name": "Tree Pipit",
+            "scientific_name": "Anthus trivialis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.5846514105796814,
+            "label": "Anthus trivialis_Tree Pipit"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC1097724 - Goldcrest - Regulus regulus.wav",
+        "XC883327 - European Goldfinch - Carduelis carduelis.wav",
+        "XC991795 - Common Blackbird - Turdus merula.wav",
+        "XC1133513 - Tree Pipit - Anthus trivialis.wav"
+      ]
+    },
+    {
+      "run_idx": 6,
+      "seed": 6,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.774112939834595,
+      "sep_detections": [
+        [
+          {
+            "common_name": "Yellowhammer",
+            "scientific_name": "Emberiza citrinella",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.8217780590057373,
+            "label": "Emberiza citrinella_Yellowhammer"
+          }
+        ],
+        [
+          {
+            "common_name": "Eurasian Nuthatch",
+            "scientific_name": "Sitta europaea",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.3612214922904968,
+            "label": "Sitta europaea_Eurasian Nuthatch"
+          },
+          {
+            "common_name": "Black-winged Kite",
+            "scientific_name": "Elanus caeruleus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1967800259590149,
+            "label": "Elanus caeruleus_Black-winged Kite"
+          },
+          {
+            "common_name": "Rufous-tailed Lark",
+            "scientific_name": "Ammomanes phoenicura",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.12403833121061325,
+            "label": "Ammomanes phoenicura_Rufous-tailed Lark"
+          },
+          {
+            "common_name": "Jungle Bush-Quail",
+            "scientific_name": "Perdicula asiatica",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.11613035202026367,
+            "label": "Perdicula asiatica_Jungle Bush-Quail"
+          }
+        ],
+        [],
+        [],
+        [],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.3274310231208801,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ]
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Goldcrest",
+            "scientific_name": "Regulus regulus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.34484073519706726,
+            "label": "Regulus regulus_Goldcrest"
+          },
+          {
+            "common_name": "Hermit Warbler",
+            "scientific_name": "Setophaga occidentalis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.16929206252098083,
+            "label": "Setophaga occidentalis_Hermit Warbler"
+          },
+          {
+            "common_name": "Yellowhammer",
+            "scientific_name": "Emberiza citrinella",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.11491941660642624,
+            "label": "Emberiza citrinella_Yellowhammer"
+          }
+        ],
+        [
+          {
+            "common_name": "Yellowhammer",
+            "scientific_name": "Emberiza citrinella",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.6595821380615234,
+            "label": "Emberiza citrinella_Yellowhammer"
+          },
+          {
+            "common_name": "Hermit Warbler",
+            "scientific_name": "Setophaga occidentalis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1299699991941452,
+            "label": "Setophaga occidentalis_Hermit Warbler"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC786652 - Eurasian Nuthatch - Sitta europaea.wav",
+        "XC1133513 - Tree Pipit - Anthus trivialis.wav",
+        "XC1097724 - Goldcrest - Regulus regulus.wav",
+        "2 - Yellowhammer - Emberiza citrinella.wav"
+      ]
+    },
+    {
+      "run_idx": 7,
+      "seed": 7,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.472966194152832,
+      "sep_detections": [
+        [],
+        [],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1052175983786583,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ],
+        [],
+        [
+          {
+            "common_name": "Eurasian Nuthatch",
+            "scientific_name": "Sitta europaea",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.427871972322464,
+            "label": "Sitta europaea_Eurasian Nuthatch"
+          },
+          {
+            "common_name": "Rufous-tailed Lark",
+            "scientific_name": "Ammomanes phoenicura",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.38706204295158386,
+            "label": "Ammomanes phoenicura_Rufous-tailed Lark"
+          }
+        ]
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Goldcrest",
+            "scientific_name": "Regulus regulus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.4536166191101074,
+            "label": "Regulus regulus_Goldcrest"
+          }
+        ],
+        [
+          {
+            "common_name": "Goldcrest",
+            "scientific_name": "Regulus regulus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.7673976421356201,
+            "label": "Regulus regulus_Goldcrest"
+          },
+          {
+            "common_name": "Great Crested Flycatcher",
+            "scientific_name": "Myiarchus crinitus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.10112860053777695,
+            "label": "Myiarchus crinitus_Great Crested Flycatcher"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC1043831 - European Robin - Erithacus rubecula.wav",
+        "XC1097724 - Goldcrest - Regulus regulus.wav",
+        "XC786652 - Eurasian Nuthatch - Sitta europaea.wav",
+        "XC1133513 - Tree Pipit - Anthus trivialis.wav"
+      ]
+    },
+    {
+      "run_idx": 8,
+      "seed": 8,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.279821157455444,
+      "sep_detections": [
+        [
+          {
+            "common_name": "European Robin",
+            "scientific_name": "Erithacus rubecula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1874963790178299,
+            "label": "Erithacus rubecula_European Robin"
+          }
+        ],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.23088805377483368,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ],
+        [],
+        [],
+        []
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "European Robin",
+            "scientific_name": "Erithacus rubecula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.2375669777393341,
+            "label": "Erithacus rubecula_European Robin"
+          },
+          {
+            "common_name": "Andean Slaty Thrush",
+            "scientific_name": "Turdus nigriceps",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.16003726422786713,
+            "label": "Turdus nigriceps_Andean Slaty Thrush"
+          },
+          {
+            "common_name": "Lesser Spotted Woodpecker",
+            "scientific_name": "Dryobates minor",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.14869916439056396,
+            "label": "Dryobates minor_Lesser Spotted Woodpecker"
+          }
+        ],
+        [
+          {
+            "common_name": "Brown-backed Solitaire",
+            "scientific_name": "Myadestes occidentalis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.14170882105827332,
+            "label": "Myadestes occidentalis_Brown-backed Solitaire"
+          },
+          {
+            "common_name": "Russet Nightingale-Thrush",
+            "scientific_name": "Catharus occidentalis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.12354700267314911,
+            "label": "Catharus occidentalis_Russet Nightingale-Thrush"
+          },
+          {
+            "common_name": "Lesser Spotted Woodpecker",
+            "scientific_name": "Dryobates minor",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.10108984261751175,
+            "label": "Dryobates minor_Lesser Spotted Woodpecker"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC883327 - European Goldfinch - Carduelis carduelis.wav",
+        "XC987453 - Great Tit - Parus major.wav",
+        "XC364346 - Lesser Spotted Woodpecker - Dryobates minor.wav",
+        "XC1043831 - European Robin - Erithacus rubecula.wav"
+      ]
+    },
+    {
+      "run_idx": 9,
+      "seed": 9,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.371777057647705,
+      "sep_detections": [
+        [],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.16848281025886536,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ]
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Goldcrest",
+            "scientific_name": "Regulus regulus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.5823633670806885,
+            "label": "Regulus regulus_Goldcrest"
+          },
+          {
+            "common_name": "Hermit Warbler",
+            "scientific_name": "Setophaga occidentalis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.19425971806049347,
+            "label": "Setophaga occidentalis_Hermit Warbler"
+          }
+        ],
+        [
+          {
+            "common_name": "Goldcrest",
+            "scientific_name": "Regulus regulus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.9392862915992737,
+            "label": "Regulus regulus_Goldcrest"
+          },
+          {
+            "common_name": "Hermit Warbler",
+            "scientific_name": "Setophaga occidentalis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.21622925996780396,
+            "label": "Setophaga occidentalis_Hermit Warbler"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC987453 - Great Tit - Parus major.wav",
+        "XC1097724 - Goldcrest - Regulus regulus.wav",
+        "XC883327 - European Goldfinch - Carduelis carduelis.wav",
+        "2 - Yellowhammer - Emberiza citrinella.wav"
+      ]
+    },
+    {
+      "run_idx": 10,
+      "seed": 10,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.863603830337524,
+      "sep_detections": [
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.11108667403459549,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ],
+        [
+          {
+            "common_name": "Jungle Bush-Quail",
+            "scientific_name": "Perdicula asiatica",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.22849343717098236,
+            "label": "Perdicula asiatica_Jungle Bush-Quail"
+          },
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.17394883930683136,
+            "label": "Sturnus vulgaris_European Starling"
+          },
+          {
+            "common_name": "Rufous-tailed Lark",
+            "scientific_name": "Ammomanes phoenicura",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.15831562876701355,
+            "label": "Ammomanes phoenicura_Rufous-tailed Lark"
+          },
+          {
+            "common_name": "Eurasian Nuthatch",
+            "scientific_name": "Sitta europaea",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.13621902465820312,
+            "label": "Sitta europaea_Eurasian Nuthatch"
+          }
+        ],
+        [],
+        [
+          {
+            "common_name": "Calandra Lark",
+            "scientific_name": "Melanocorypha calandra",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.2398568093776703,
+            "label": "Melanocorypha calandra_Calandra Lark"
+          },
+          {
+            "common_name": "Oriental Skylark",
+            "scientific_name": "Alauda gulgula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.13955627381801605,
+            "label": "Alauda gulgula_Oriental Skylark"
+          },
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.12406019866466522,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.36998292803764343,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.10002851486206055,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ],
+        []
+      ],
+      "original_detections": [
+        [],
+        []
+      ],
+      "source_names": [
+        "XC987453 - Great Tit - Parus major.wav",
+        "XC1043831 - European Robin - Erithacus rubecula.wav",
+        "XC786652 - Eurasian Nuthatch - Sitta europaea.wav",
+        "XC883327 - European Goldfinch - Carduelis carduelis.wav"
+      ]
+    },
+    {
+      "run_idx": 11,
+      "seed": 11,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.463629961013794,
+      "sep_detections": [
+        [
+          {
+            "common_name": "Eurasian Blackbird",
+            "scientific_name": "Turdus merula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.8306468725204468,
+            "label": "Turdus merula_Eurasian Blackbird"
+          }
+        ],
+        [],
+        [],
+        [
+          {
+            "common_name": "Eurasian Blackbird",
+            "scientific_name": "Turdus merula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.7471650838851929,
+            "label": "Turdus merula_Eurasian Blackbird"
+          }
+        ],
+        [
+          {
+            "common_name": "Eurasian Blackbird",
+            "scientific_name": "Turdus merula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.12766803801059723,
+            "label": "Turdus merula_Eurasian Blackbird"
+          }
+        ],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.22881193459033966,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ]
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Eurasian Blackbird",
+            "scientific_name": "Turdus merula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.9112103581428528,
+            "label": "Turdus merula_Eurasian Blackbird"
+          }
+        ],
+        [
+          {
+            "common_name": "Eurasian Blackbird",
+            "scientific_name": "Turdus merula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.32176709175109863,
+            "label": "Turdus merula_Eurasian Blackbird"
+          },
+          {
+            "common_name": "Andean Slaty Thrush",
+            "scientific_name": "Turdus nigriceps",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.2544739842414856,
+            "label": "Turdus nigriceps_Andean Slaty Thrush"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC1133513 - Tree Pipit - Anthus trivialis.wav",
+        "XC1043831 - European Robin - Erithacus rubecula.wav",
+        "XC991795 - Common Blackbird - Turdus merula.wav",
+        "XC1097724 - Goldcrest - Regulus regulus.wav"
+      ]
+    },
+    {
+      "run_idx": 12,
+      "seed": 12,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.766673803329468,
+      "sep_detections": [
+        [
+          {
+            "common_name": "Eurasian Nuthatch",
+            "scientific_name": "Sitta europaea",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.618883490562439,
+            "label": "Sitta europaea_Eurasian Nuthatch"
+          },
+          {
+            "common_name": "Rufous-tailed Lark",
+            "scientific_name": "Ammomanes phoenicura",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1505281776189804,
+            "label": "Ammomanes phoenicura_Rufous-tailed Lark"
+          },
+          {
+            "common_name": "Black-winged Kite",
+            "scientific_name": "Elanus caeruleus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1093076542019844,
+            "label": "Elanus caeruleus_Black-winged Kite"
+          }
+        ],
+        [],
+        [],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1630045622587204,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ],
+        [
+          {
+            "common_name": "Eurasian Nuthatch",
+            "scientific_name": "Sitta europaea",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.9505465030670166,
+            "label": "Sitta europaea_Eurasian Nuthatch"
+          }
+        ]
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Eurasian Nuthatch",
+            "scientific_name": "Sitta europaea",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.5828705430030823,
+            "label": "Sitta europaea_Eurasian Nuthatch"
+          },
+          {
+            "common_name": "Lesser Spotted Woodpecker",
+            "scientific_name": "Dryobates minor",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.30405086278915405,
+            "label": "Dryobates minor_Lesser Spotted Woodpecker"
+          },
+          {
+            "common_name": "Nutting's Flycatcher",
+            "scientific_name": "Myiarchus nuttingi",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.282868355512619,
+            "label": "Myiarchus nuttingi_Nutting's Flycatcher"
+          }
+        ],
+        [
+          {
+            "common_name": "Nutting's Flycatcher",
+            "scientific_name": "Myiarchus nuttingi",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.31924834847450256,
+            "label": "Myiarchus nuttingi_Nutting's Flycatcher"
+          },
+          {
+            "common_name": "Great Tit",
+            "scientific_name": "Parus major",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.28562137484550476,
+            "label": "Parus major_Great Tit"
+          },
+          {
+            "common_name": "Brown-backed Solitaire",
+            "scientific_name": "Myadestes occidentalis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.12859337031841278,
+            "label": "Myadestes occidentalis_Brown-backed Solitaire"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC987453 - Great Tit - Parus major.wav",
+        "XC786652 - Eurasian Nuthatch - Sitta europaea.wav",
+        "XC364346 - Lesser Spotted Woodpecker - Dryobates minor.wav",
+        "XC1043831 - European Robin - Erithacus rubecula.wav"
+      ]
+    },
+    {
+      "run_idx": 13,
+      "seed": 13,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.589714288711548,
+      "sep_detections": [
+        [
+          {
+            "common_name": "Brewer's Sparrow",
+            "scientific_name": "Spizella breweri",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.17845742404460907,
+            "label": "Spizella breweri_Brewer's Sparrow"
+          }
+        ],
+        [
+          {
+            "common_name": "Rufous Hummingbird",
+            "scientific_name": "Selasphorus rufus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.10008635371923447,
+            "label": "Selasphorus rufus_Rufous Hummingbird"
+          }
+        ],
+        [],
+        [],
+        [
+          {
+            "common_name": "Oriental Skylark",
+            "scientific_name": "Alauda gulgula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.15706786513328552,
+            "label": "Alauda gulgula_Oriental Skylark"
+          }
+        ],
+        [],
+        [
+          {
+            "common_name": "Oriental Skylark",
+            "scientific_name": "Alauda gulgula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.2343512922525406,
+            "label": "Alauda gulgula_Oriental Skylark"
+          }
+        ]
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Tree Pipit",
+            "scientific_name": "Anthus trivialis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.30742183327674866,
+            "label": "Anthus trivialis_Tree Pipit"
+          },
+          {
+            "common_name": "Lesser Spotted Woodpecker",
+            "scientific_name": "Dryobates minor",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.11961455643177032,
+            "label": "Dryobates minor_Lesser Spotted Woodpecker"
+          }
+        ],
+        [
+          {
+            "common_name": "Tree Pipit",
+            "scientific_name": "Anthus trivialis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.5259062051773071,
+            "label": "Anthus trivialis_Tree Pipit"
+          },
+          {
+            "common_name": "Lesser Spotted Woodpecker",
+            "scientific_name": "Dryobates minor",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.3797990381717682,
+            "label": "Dryobates minor_Lesser Spotted Woodpecker"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC364346 - Lesser Spotted Woodpecker - Dryobates minor.wav",
+        "XC991795 - Common Blackbird - Turdus merula.wav",
+        "2 - Yellowhammer - Emberiza citrinella.wav",
+        "XC1133513 - Tree Pipit - Anthus trivialis.wav"
+      ]
+    },
+    {
+      "run_idx": 14,
+      "seed": 14,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.5661680698394775,
+      "sep_detections": [
+        [],
+        [],
+        [
+          {
+            "common_name": "Eurasian Nuthatch",
+            "scientific_name": "Sitta europaea",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.14932626485824585,
+            "label": "Sitta europaea_Eurasian Nuthatch"
+          },
+          {
+            "common_name": "Rufous-tailed Lark",
+            "scientific_name": "Ammomanes phoenicura",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1422986388206482,
+            "label": "Ammomanes phoenicura_Rufous-tailed Lark"
+          },
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1383330076932907,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.18403597176074982,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ],
+        [],
+        [
+          {
+            "common_name": "Clamorous Reed Warbler",
+            "scientific_name": "Acrocephalus stentoreus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.14980915188789368,
+            "label": "Acrocephalus stentoreus_Clamorous Reed Warbler"
+          },
+          {
+            "common_name": "Red Avadavat",
+            "scientific_name": "Amandava amandava",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.10212195664644241,
+            "label": "Amandava amandava_Red Avadavat"
+          }
+        ]
+      ],
+      "original_detections": [
+        [],
+        [
+          {
+            "common_name": "Andean Slaty Thrush",
+            "scientific_name": "Turdus nigriceps",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.11637090891599655,
+            "label": "Turdus nigriceps_Andean Slaty Thrush"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC991795 - Common Blackbird - Turdus merula.wav",
+        "XC786652 - Eurasian Nuthatch - Sitta europaea.wav",
+        "XC1097724 - Goldcrest - Regulus regulus.wav",
+        "XC1043831 - European Robin - Erithacus rubecula.wav"
+      ]
+    },
+    {
+      "run_idx": 15,
+      "seed": 15,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.506067991256714,
+      "sep_detections": [
+        [
+          {
+            "common_name": "Oriental Skylark",
+            "scientific_name": "Alauda gulgula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.4104507267475128,
+            "label": "Alauda gulgula_Oriental Skylark"
+          }
+        ],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.10799819976091385,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ],
+        [
+          {
+            "common_name": "Oriental Skylark",
+            "scientific_name": "Alauda gulgula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.45728370547294617,
+            "label": "Alauda gulgula_Oriental Skylark"
+          }
+        ],
+        [],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.6134262681007385,
+            "label": "Sturnus vulgaris_European Starling"
+          },
+          {
+            "common_name": "Spotless Starling",
+            "scientific_name": "Sturnus unicolor",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.10862227529287338,
+            "label": "Sturnus unicolor_Spotless Starling"
+          }
+        ],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.29203423857688904,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ]
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Tree Pipit",
+            "scientific_name": "Anthus trivialis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.6340363621711731,
+            "label": "Anthus trivialis_Tree Pipit"
+          }
+        ],
+        []
+      ],
+      "source_names": [
+        "XC991795 - Common Blackbird - Turdus merula.wav",
+        "XC786652 - Eurasian Nuthatch - Sitta europaea.wav",
+        "XC1133513 - Tree Pipit - Anthus trivialis.wav",
+        "XC1043831 - European Robin - Erithacus rubecula.wav"
+      ]
+    },
+    {
+      "run_idx": 16,
+      "seed": 16,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 6.359737873077393,
+      "sep_detections": [
+        [
+          {
+            "common_name": "Eurasian Nuthatch",
+            "scientific_name": "Sitta europaea",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.29126325249671936,
+            "label": "Sitta europaea_Eurasian Nuthatch"
+          },
+          {
+            "common_name": "Rufous-tailed Lark",
+            "scientific_name": "Ammomanes phoenicura",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.18262338638305664,
+            "label": "Ammomanes phoenicura_Rufous-tailed Lark"
+          }
+        ],
+        [
+          {
+            "common_name": "Baya Weaver",
+            "scientific_name": "Ploceus philippinus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.11213613301515579,
+            "label": "Ploceus philippinus_Baya Weaver"
+          }
+        ],
+        [],
+        [
+          {
+            "common_name": "Red-headed Bunting",
+            "scientific_name": "Emberiza bruniceps",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.10405609756708145,
+            "label": "Emberiza bruniceps_Red-headed Bunting"
+          }
+        ],
+        [],
+        [
+          {
+            "common_name": "Red-headed Bunting",
+            "scientific_name": "Emberiza bruniceps",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.2953817546367645,
+            "label": "Emberiza bruniceps_Red-headed Bunting"
+          },
+          {
+            "common_name": "Oriental Skylark",
+            "scientific_name": "Alauda gulgula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1146262064576149,
+            "label": "Alauda gulgula_Oriental Skylark"
+          }
+        ],
+        [],
+        [
+          {
+            "common_name": "Eurasian Nuthatch",
+            "scientific_name": "Sitta europaea",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.2410048544406891,
+            "label": "Sitta europaea_Eurasian Nuthatch"
+          },
+          {
+            "common_name": "Rufous-tailed Lark",
+            "scientific_name": "Ammomanes phoenicura",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.19623400270938873,
+            "label": "Ammomanes phoenicura_Rufous-tailed Lark"
+          }
+        ],
+        []
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "European Goldfinch",
+            "scientific_name": "Carduelis carduelis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.6905325055122375,
+            "label": "Carduelis carduelis_European Goldfinch"
+          }
+        ],
+        []
+      ],
+      "source_names": [
+        "XC786652 - Eurasian Nuthatch - Sitta europaea.wav",
+        "XC1133513 - Tree Pipit - Anthus trivialis.wav",
+        "XC883327 - European Goldfinch - Carduelis carduelis.wav",
+        "XC987453 - Great Tit - Parus major.wav"
+      ]
+    },
+    {
+      "run_idx": 17,
+      "seed": 17,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.771815299987793,
+      "sep_detections": [
+        [
+          {
+            "common_name": "Tree Pipit",
+            "scientific_name": "Anthus trivialis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.9592877626419067,
+            "label": "Anthus trivialis_Tree Pipit"
+          }
+        ],
+        [
+          {
+            "common_name": "European Goldfinch",
+            "scientific_name": "Carduelis carduelis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.9241932034492493,
+            "label": "Carduelis carduelis_European Goldfinch"
+          }
+        ],
+        [
+          {
+            "common_name": "Tree Pipit",
+            "scientific_name": "Anthus trivialis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.9568530321121216,
+            "label": "Anthus trivialis_Tree Pipit"
+          }
+        ],
+        [
+          {
+            "common_name": "Oriental Skylark",
+            "scientific_name": "Alauda gulgula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.3999441862106323,
+            "label": "Alauda gulgula_Oriental Skylark"
+          }
+        ],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.16213232278823853,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ]
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Lesser Spotted Woodpecker",
+            "scientific_name": "Dryobates minor",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.5150676965713501,
+            "label": "Dryobates minor_Lesser Spotted Woodpecker"
+          },
+          {
+            "common_name": "European Goldfinch",
+            "scientific_name": "Carduelis carduelis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.21963566541671753,
+            "label": "Carduelis carduelis_European Goldfinch"
+          }
+        ],
+        [
+          {
+            "common_name": "Tree Pipit",
+            "scientific_name": "Anthus trivialis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.9632200002670288,
+            "label": "Anthus trivialis_Tree Pipit"
+          },
+          {
+            "common_name": "Lesser Spotted Woodpecker",
+            "scientific_name": "Dryobates minor",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.17992804944515228,
+            "label": "Dryobates minor_Lesser Spotted Woodpecker"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC883327 - European Goldfinch - Carduelis carduelis.wav",
+        "XC987453 - Great Tit - Parus major.wav",
+        "XC364346 - Lesser Spotted Woodpecker - Dryobates minor.wav",
+        "XC1133513 - Tree Pipit - Anthus trivialis.wav"
+      ]
+    },
+    {
+      "run_idx": 18,
+      "seed": 18,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.4854278564453125,
+      "sep_detections": [
+        [
+          {
+            "common_name": "Yellowhammer",
+            "scientific_name": "Emberiza citrinella",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.9068472981452942,
+            "label": "Emberiza citrinella_Yellowhammer"
+          },
+          {
+            "common_name": "Pine Bunting",
+            "scientific_name": "Emberiza leucocephalos",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.2654806077480316,
+            "label": "Emberiza leucocephalos_Pine Bunting"
+          }
+        ],
+        [],
+        [],
+        []
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Goldcrest",
+            "scientific_name": "Regulus regulus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.11108135432004929,
+            "label": "Regulus regulus_Goldcrest"
+          }
+        ],
+        [
+          {
+            "common_name": "Hermit Warbler",
+            "scientific_name": "Setophaga occidentalis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.3917587697505951,
+            "label": "Setophaga occidentalis_Hermit Warbler"
+          },
+          {
+            "common_name": "Yellowhammer",
+            "scientific_name": "Emberiza citrinella",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.17872118949890137,
+            "label": "Emberiza citrinella_Yellowhammer"
+          },
+          {
+            "common_name": "Pine Bunting",
+            "scientific_name": "Emberiza leucocephalos",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.13518361747264862,
+            "label": "Emberiza leucocephalos_Pine Bunting"
+          }
+        ]
+      ],
+      "source_names": [
+        "2 - Yellowhammer - Emberiza citrinella.wav",
+        "XC1097724 - Goldcrest - Regulus regulus.wav",
+        "XC1043831 - European Robin - Erithacus rubecula.wav",
+        "XC883327 - European Goldfinch - Carduelis carduelis.wav"
+      ]
+    },
+    {
+      "run_idx": 19,
+      "seed": 19,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 6.317375898361206,
+      "sep_detections": [
+        [
+          {
+            "common_name": "Jungle Bush-Quail",
+            "scientific_name": "Perdicula asiatica",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1215222105383873,
+            "label": "Perdicula asiatica_Jungle Bush-Quail"
+          },
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.10047150403261185,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ],
+        [],
+        [],
+        [
+          {
+            "common_name": "Rufous-tailed Lark",
+            "scientific_name": "Ammomanes phoenicura",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.665581226348877,
+            "label": "Ammomanes phoenicura_Rufous-tailed Lark"
+          },
+          {
+            "common_name": "Jungle Bush-Quail",
+            "scientific_name": "Perdicula asiatica",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.6017448306083679,
+            "label": "Perdicula asiatica_Jungle Bush-Quail"
+          },
+          {
+            "common_name": "Asian Pied Starling",
+            "scientific_name": "Gracupica contra",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.3693508207798004,
+            "label": "Gracupica contra_Asian Pied Starling"
+          }
+        ],
+        [],
+        [
+          {
+            "common_name": "Rufous-tailed Lark",
+            "scientific_name": "Ammomanes phoenicura",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.2804001569747925,
+            "label": "Ammomanes phoenicura_Rufous-tailed Lark"
+          }
+        ],
+        [
+          {
+            "common_name": "Rufous-tailed Lark",
+            "scientific_name": "Ammomanes phoenicura",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.27915725111961365,
+            "label": "Ammomanes phoenicura_Rufous-tailed Lark"
+          },
+          {
+            "common_name": "Cotton Pygmy-Goose",
+            "scientific_name": "Nettapus coromandelianus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.18580542504787445,
+            "label": "Nettapus coromandelianus_Cotton Pygmy-Goose"
+          },
+          {
+            "common_name": "Jungle Bush-Quail",
+            "scientific_name": "Perdicula asiatica",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.18059897422790527,
+            "label": "Perdicula asiatica_Jungle Bush-Quail"
+          },
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.12702137231826782,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ]
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Brown-backed Solitaire",
+            "scientific_name": "Myadestes occidentalis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1120571717619896,
+            "label": "Myadestes occidentalis_Brown-backed Solitaire"
+          }
+        ],
+        []
+      ],
+      "source_names": [
+        "XC987453 - Great Tit - Parus major.wav",
+        "XC786652 - Eurasian Nuthatch - Sitta europaea.wav",
+        "XC991795 - Common Blackbird - Turdus merula.wav",
+        "XC1133513 - Tree Pipit - Anthus trivialis.wav"
+      ]
+    },
+    {
+      "run_idx": 20,
+      "seed": 20,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.428098917007446,
+      "sep_detections": [
+        [
+          {
+            "common_name": "Lesser Spotted Woodpecker",
+            "scientific_name": "Dryobates minor",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.679757833480835,
+            "label": "Dryobates minor_Lesser Spotted Woodpecker"
+          },
+          {
+            "common_name": "Nuttall's Woodpecker",
+            "scientific_name": "Dryobates nuttallii",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.29628831148147583,
+            "label": "Dryobates nuttallii_Nuttall's Woodpecker"
+          }
+        ],
+        [],
+        [
+          {
+            "common_name": "Oriental Skylark",
+            "scientific_name": "Alauda gulgula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.4990581274032593,
+            "label": "Alauda gulgula_Oriental Skylark"
+          },
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1440052092075348,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ],
+        [],
+        [],
+        [
+          {
+            "common_name": "Oriental Skylark",
+            "scientific_name": "Alauda gulgula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.12864580750465393,
+            "label": "Alauda gulgula_Oriental Skylark"
+          }
+        ]
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Lesser Spotted Woodpecker",
+            "scientific_name": "Dryobates minor",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.846891462802887,
+            "label": "Dryobates minor_Lesser Spotted Woodpecker"
+          },
+          {
+            "common_name": "Downy Woodpecker",
+            "scientific_name": "Dryobates pubescens",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.10821393877267838,
+            "label": "Dryobates pubescens_Downy Woodpecker"
+          }
+        ],
+        [
+          {
+            "common_name": "Lesser Spotted Woodpecker",
+            "scientific_name": "Dryobates minor",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.837902843952179,
+            "label": "Dryobates minor_Lesser Spotted Woodpecker"
+          },
+          {
+            "common_name": "Goldcrest",
+            "scientific_name": "Regulus regulus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.4953548312187195,
+            "label": "Regulus regulus_Goldcrest"
+          },
+          {
+            "common_name": "European Goldfinch",
+            "scientific_name": "Carduelis carduelis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.3102591633796692,
+            "label": "Carduelis carduelis_European Goldfinch"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC883327 - European Goldfinch - Carduelis carduelis.wav",
+        "XC1097724 - Goldcrest - Regulus regulus.wav",
+        "XC991795 - Common Blackbird - Turdus merula.wav",
+        "XC364346 - Lesser Spotted Woodpecker - Dryobates minor.wav"
+      ]
+    },
+    {
+      "run_idx": 21,
+      "seed": 21,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.444206953048706,
+      "sep_detections": [
+        [
+          {
+            "common_name": "Oriental Skylark",
+            "scientific_name": "Alauda gulgula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.24907195568084717,
+            "label": "Alauda gulgula_Oriental Skylark"
+          }
+        ],
+        [],
+        [],
+        [],
+        [
+          {
+            "common_name": "Oriental Skylark",
+            "scientific_name": "Alauda gulgula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.41029420495033264,
+            "label": "Alauda gulgula_Oriental Skylark"
+          }
+        ],
+        [],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.14626263082027435,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ]
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "White-collared Swift",
+            "scientific_name": "Streptoprocne zonaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.4227878451347351,
+            "label": "Streptoprocne zonaris_White-collared Swift"
+          },
+          {
+            "common_name": "Sprague's Pipit",
+            "scientific_name": "Anthus spragueii",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.24936915934085846,
+            "label": "Anthus spragueii_Sprague's Pipit"
+          },
+          {
+            "common_name": "Spanish Sparrow",
+            "scientific_name": "Passer hispaniolensis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.22880209982395172,
+            "label": "Passer hispaniolensis_Spanish Sparrow"
+          },
+          {
+            "common_name": "Bluethroat",
+            "scientific_name": "Luscinia svecica",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.2256687432527542,
+            "label": "Luscinia svecica_Bluethroat"
+          }
+        ],
+        [
+          {
+            "common_name": "Sprague's Pipit",
+            "scientific_name": "Anthus spragueii",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.2872754633426666,
+            "label": "Anthus spragueii_Sprague's Pipit"
+          },
+          {
+            "common_name": "White-collared Swift",
+            "scientific_name": "Streptoprocne zonaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1522645801305771,
+            "label": "Streptoprocne zonaris_White-collared Swift"
+          },
+          {
+            "common_name": "Chestnut-bellied Flowerpiercer",
+            "scientific_name": "Diglossa gloriosissima",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.10770618170499802,
+            "label": "Diglossa gloriosissima_Chestnut-bellied Flowerpiercer"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC987453 - Great Tit - Parus major.wav",
+        "XC1043831 - European Robin - Erithacus rubecula.wav",
+        "XC991795 - Common Blackbird - Turdus merula.wav",
+        "XC1133513 - Tree Pipit - Anthus trivialis.wav"
+      ]
+    },
+    {
+      "run_idx": 22,
+      "seed": 22,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.5107457637786865,
+      "sep_detections": [
+        [],
+        [
+          {
+            "common_name": "White-throated Robin",
+            "scientific_name": "Irania gutturalis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.11377605050802231,
+            "label": "Irania gutturalis_White-throated Robin"
+          }
+        ],
+        [
+          {
+            "common_name": "Yellowhammer",
+            "scientific_name": "Emberiza citrinella",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1743490993976593,
+            "label": "Emberiza citrinella_Yellowhammer"
+          }
+        ],
+        [
+          {
+            "common_name": "Calandra Lark",
+            "scientific_name": "Melanocorypha calandra",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.38386210799217224,
+            "label": "Melanocorypha calandra_Calandra Lark"
+          }
+        ],
+        [
+          {
+            "common_name": "European Goldfinch",
+            "scientific_name": "Carduelis carduelis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.42921143770217896,
+            "label": "Carduelis carduelis_European Goldfinch"
+          }
+        ],
+        [],
+        [
+          {
+            "common_name": "Indian Spot-billed Duck",
+            "scientific_name": "Anas poecilorhyncha",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.10461977124214172,
+            "label": "Anas poecilorhyncha_Indian Spot-billed Duck"
+          }
+        ]
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Lesser Spotted Woodpecker",
+            "scientific_name": "Dryobates minor",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.5373245477676392,
+            "label": "Dryobates minor_Lesser Spotted Woodpecker"
+          },
+          {
+            "common_name": "European Goldfinch",
+            "scientific_name": "Carduelis carduelis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.5123701095581055,
+            "label": "Carduelis carduelis_European Goldfinch"
+          }
+        ],
+        [
+          {
+            "common_name": "Lesser Spotted Woodpecker",
+            "scientific_name": "Dryobates minor",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.5571786165237427,
+            "label": "Dryobates minor_Lesser Spotted Woodpecker"
+          },
+          {
+            "common_name": "European Goldfinch",
+            "scientific_name": "Carduelis carduelis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.4635019302368164,
+            "label": "Carduelis carduelis_European Goldfinch"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC364346 - Lesser Spotted Woodpecker - Dryobates minor.wav",
+        "XC883327 - European Goldfinch - Carduelis carduelis.wav",
+        "2 - Yellowhammer - Emberiza citrinella.wav",
+        "XC1133513 - Tree Pipit - Anthus trivialis.wav"
+      ]
+    },
+    {
+      "run_idx": 23,
+      "seed": 23,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.790083169937134,
+      "sep_detections": [
+        [
+          {
+            "common_name": "Oriental Skylark",
+            "scientific_name": "Alauda gulgula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.10295220464468002,
+            "label": "Alauda gulgula_Oriental Skylark"
+          }
+        ],
+        [
+          {
+            "common_name": "Allen's Hummingbird",
+            "scientific_name": "Selasphorus sasin",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1091623604297638,
+            "label": "Selasphorus sasin_Allen's Hummingbird"
+          }
+        ],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.24783320724964142,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ],
+        [
+          {
+            "common_name": "Baya Weaver",
+            "scientific_name": "Ploceus philippinus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1104610338807106,
+            "label": "Ploceus philippinus_Baya Weaver"
+          }
+        ],
+        [],
+        [],
+        [],
+        []
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Lesser Spotted Woodpecker",
+            "scientific_name": "Dryobates minor",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.2087312787771225,
+            "label": "Dryobates minor_Lesser Spotted Woodpecker"
+          }
+        ],
+        [
+          {
+            "common_name": "European Goldfinch",
+            "scientific_name": "Carduelis carduelis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.6468813419342041,
+            "label": "Carduelis carduelis_European Goldfinch"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC987453 - Great Tit - Parus major.wav",
+        "XC883327 - European Goldfinch - Carduelis carduelis.wav",
+        "XC991795 - Common Blackbird - Turdus merula.wav",
+        "XC364346 - Lesser Spotted Woodpecker - Dryobates minor.wav"
+      ]
+    },
+    {
+      "run_idx": 24,
+      "seed": 24,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.8219969272613525,
+      "sep_detections": [
+        [],
+        [],
+        [],
+        [],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.16616947948932648,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ],
+        [],
+        []
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Lesser Spotted Woodpecker",
+            "scientific_name": "Dryobates minor",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.3794609308242798,
+            "label": "Dryobates minor_Lesser Spotted Woodpecker"
+          }
+        ],
+        [
+          {
+            "common_name": "Yellowhammer",
+            "scientific_name": "Emberiza citrinella",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.3129010498523712,
+            "label": "Emberiza citrinella_Yellowhammer"
+          },
+          {
+            "common_name": "Lesser Spotted Woodpecker",
+            "scientific_name": "Dryobates minor",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1747271567583084,
+            "label": "Dryobates minor_Lesser Spotted Woodpecker"
+          }
+        ]
+      ],
+      "source_names": [
+        "2 - Yellowhammer - Emberiza citrinella.wav",
+        "XC786652 - Eurasian Nuthatch - Sitta europaea.wav",
+        "XC364346 - Lesser Spotted Woodpecker - Dryobates minor.wav",
+        "XC987453 - Great Tit - Parus major.wav"
+      ]
+    },
+    {
+      "run_idx": 25,
+      "seed": 25,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.656466007232666,
+      "sep_detections": [
+        [
+          {
+            "common_name": "Great Tit",
+            "scientific_name": "Parus major",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.35664665699005127,
+            "label": "Parus major_Great Tit"
+          },
+          {
+            "common_name": "Streaked Weaver",
+            "scientific_name": "Ploceus manyar",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.10331621766090393,
+            "label": "Ploceus manyar_Streaked Weaver"
+          }
+        ],
+        [
+          {
+            "common_name": "Streaked Weaver",
+            "scientific_name": "Ploceus manyar",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.10720589011907578,
+            "label": "Ploceus manyar_Streaked Weaver"
+          }
+        ],
+        [],
+        [],
+        [],
+        [
+          {
+            "common_name": "European Starling",
+            "scientific_name": "Sturnus vulgaris",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.28233128786087036,
+            "label": "Sturnus vulgaris_European Starling"
+          }
+        ],
+        []
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Goldcrest",
+            "scientific_name": "Regulus regulus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.6363872289657593,
+            "label": "Regulus regulus_Goldcrest"
+          }
+        ],
+        [
+          {
+            "common_name": "Great Tit",
+            "scientific_name": "Parus major",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.19987699389457703,
+            "label": "Parus major_Great Tit"
+          },
+          {
+            "common_name": "Greater Spotted Eagle",
+            "scientific_name": "Clanga clanga",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.13790643215179443,
+            "label": "Clanga clanga_Greater Spotted Eagle"
+          },
+          {
+            "common_name": "Goldcrest",
+            "scientific_name": "Regulus regulus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.13452529907226562,
+            "label": "Regulus regulus_Goldcrest"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC1097724 - Goldcrest - Regulus regulus.wav",
+        "XC883327 - European Goldfinch - Carduelis carduelis.wav",
+        "XC991795 - Common Blackbird - Turdus merula.wav",
+        "XC987453 - Great Tit - Parus major.wav"
+      ]
+    },
+    {
+      "run_idx": 26,
+      "seed": 26,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.224322080612183,
+      "sep_detections": [
+        [
+          {
+            "common_name": "European Goldfinch",
+            "scientific_name": "Carduelis carduelis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.12140817940235138,
+            "label": "Carduelis carduelis_European Goldfinch"
+          }
+        ],
+        [],
+        []
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Eurasian Blackbird",
+            "scientific_name": "Turdus merula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.5951554179191589,
+            "label": "Turdus merula_Eurasian Blackbird"
+          },
+          {
+            "common_name": "European Goldfinch",
+            "scientific_name": "Carduelis carduelis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.3484697639942169,
+            "label": "Carduelis carduelis_European Goldfinch"
+          }
+        ],
+        [
+          {
+            "common_name": "Eurasian Blackbird",
+            "scientific_name": "Turdus merula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1194934993982315,
+            "label": "Turdus merula_Eurasian Blackbird"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC991795 - Common Blackbird - Turdus merula.wav",
+        "XC987453 - Great Tit - Parus major.wav",
+        "XC1133513 - Tree Pipit - Anthus trivialis.wav",
+        "XC883327 - European Goldfinch - Carduelis carduelis.wav"
+      ]
+    },
+    {
+      "run_idx": 27,
+      "seed": 27,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.228163003921509,
+      "sep_detections": [
+        [
+          {
+            "common_name": "Oriental Skylark",
+            "scientific_name": "Alauda gulgula",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.36968857049942017,
+            "label": "Alauda gulgula_Oriental Skylark"
+          },
+          {
+            "common_name": "Streaked Weaver",
+            "scientific_name": "Ploceus manyar",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.24839022755622864,
+            "label": "Ploceus manyar_Streaked Weaver"
+          }
+        ]
+      ],
+      "original_detections": [
+        [
+          {
+            "common_name": "Goldcrest",
+            "scientific_name": "Regulus regulus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.6712467074394226,
+            "label": "Regulus regulus_Goldcrest"
+          }
+        ],
+        [
+          {
+            "common_name": "Goldcrest",
+            "scientific_name": "Regulus regulus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.5579155087471008,
+            "label": "Regulus regulus_Goldcrest"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC987453 - Great Tit - Parus major.wav",
+        "XC991795 - Common Blackbird - Turdus merula.wav",
+        "2 - Yellowhammer - Emberiza citrinella.wav",
+        "XC1097724 - Goldcrest - Regulus regulus.wav"
+      ]
+    },
+    {
+      "run_idx": 28,
+      "seed": 28,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 6.102385997772217,
+      "sep_detections": [
+        [],
+        [],
+        [
+          {
+            "common_name": "Yellowhammer",
+            "scientific_name": "Emberiza citrinella",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.4065845310688019,
+            "label": "Emberiza citrinella_Yellowhammer"
+          },
+          {
+            "common_name": "Cinereous Bunting",
+            "scientific_name": "Emberiza cineracea",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1948830932378769,
+            "label": "Emberiza cineracea_Cinereous Bunting"
+          },
+          {
+            "common_name": "Brewer's Sparrow",
+            "scientific_name": "Spizella breweri",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.11450313776731491,
+            "label": "Spizella breweri_Brewer's Sparrow"
+          }
+        ],
+        [
+          {
+            "common_name": "Rufous-tailed Lark",
+            "scientific_name": "Ammomanes phoenicura",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.1234607994556427,
+            "label": "Ammomanes phoenicura_Rufous-tailed Lark"
+          }
+        ]
+      ],
+      "original_detections": [
+        [],
+        [
+          {
+            "common_name": "Andean Slaty Thrush",
+            "scientific_name": "Turdus nigriceps",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.11224284023046494,
+            "label": "Turdus nigriceps_Andean Slaty Thrush"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC987453 - Great Tit - Parus major.wav",
+        "XC786652 - Eurasian Nuthatch - Sitta europaea.wav",
+        "XC1043831 - European Robin - Erithacus rubecula.wav",
+        "2 - Yellowhammer - Emberiza citrinella.wav"
+      ]
+    },
+    {
+      "run_idx": 29,
+      "seed": 29,
+      "status": "success",
+      "error": null,
+      "elapsed_time": 5.695672988891602,
+      "sep_detections": [
+        [
+          {
+            "common_name": "Yellowhammer",
+            "scientific_name": "Emberiza citrinella",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.7585970163345337,
+            "label": "Emberiza citrinella_Yellowhammer"
+          }
+        ],
+        [],
+        [
+          {
+            "common_name": "European Goldfinch",
+            "scientific_name": "Carduelis carduelis",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.9858275651931763,
+            "label": "Carduelis carduelis_European Goldfinch"
+          }
+        ],
+        []
+      ],
+      "original_detections": [
+        [],
+        [
+          {
+            "common_name": "Goldcrest",
+            "scientific_name": "Regulus regulus",
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "confidence": 0.5454254746437073,
+            "label": "Regulus regulus_Goldcrest"
+          }
+        ]
+      ],
+      "source_names": [
+        "XC991795 - Common Blackbird - Turdus merula.wav",
+        "XC883327 - European Goldfinch - Carduelis carduelis.wav",
+        "2 - Yellowhammer - Emberiza citrinella.wav",
+        "XC1097724 - Goldcrest - Regulus regulus.wav"
+      ]
+    }
+  ]
+}

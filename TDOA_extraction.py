@@ -1,4 +1,6 @@
 import numpy as np
+from maad import sound, rois
+from maad.util import power2dB
 
 """
 Convention
@@ -295,7 +297,7 @@ def gcc_pairs(
     - If `ifft=True`, this returns time-domain GCC curves indexed by integer lags (samples).
     - The lag axis is centered so that lag=0 is at the center index before cropping.
     - If `tdoa_max` is provided, the output is cropped to lags:
-        [-tdoa_max, ..., tdoa_max-1]  (length 2*tdoa_max)
+        [-tdoa_max, ..., tdoa_max]  (length 2*tdoa_max + 1)
 
     Parameters
     ----------
@@ -323,10 +325,10 @@ def gcc_pairs(
     Returns
     -------
     gcc_out : ndarray
-        If ifft=True: shape (P, Tlag), real.
+        If ifft=True: shape (P, Tlag), real, where Tlag equals len(lags).
         If ifft=False: shape (P, F), complex.
     lags : (Tlag,) ndarray
-        Integer lag axis in samples. If cropped, lags are in [-tdoa_max, ..., tdoa_max-1].
+        Integer lag axis in samples. If cropped, lags are in [-tdoa_max, ..., tdoa_max].
     """
     X = signals_dft
     if X.ndim != 2:
@@ -372,8 +374,8 @@ def gcc_pairs(
 
     if not ifft:
         n = (F - 1) * 2
-        max_shift = n // 2
-        lags = np.arange(-max_shift, max_shift, dtype=int)
+        half = n // 2
+        lags = np.arange(-half, n - half, dtype=int)
         return G, lags
 
     if n_dft_bins is None:
@@ -388,19 +390,18 @@ def gcc_pairs(
     half = g.shape[-1] // 2
     g = np.concatenate((g[..., half:], g[..., :half]), axis=-1)
 
-    # Full lag axis
+    # Full lag axis. Keep exactly one lag label per GCC sample.
     n = g.shape[-1]
-    max_shift = n // 2
-    lags = np.arange(-max_shift, max_shift, dtype=int)
+    half = n // 2
+    lags = np.arange(-half, n - half, dtype=int)
 
-    # Crop if requested
+    # Crop if requested. Use an inclusive physical lag range:
+    # [-tdoa_max, ..., 0, ..., +tdoa_max], length 2*tdoa_max + 1.
     if tdoa_max is not None:
         tdoa_max = int(tdoa_max)
-        center = n // 2
-        start = center - tdoa_max
-        end = center + tdoa_max
-        g = g[..., start:end]  # (P, 2*tdoa_max)
-        lags = np.arange(-tdoa_max, tdoa_max, dtype=int)
+        keep = (lags >= -tdoa_max) & (lags <= tdoa_max)
+        g = g[..., keep]
+        lags = lags[keep]
 
         if normalize_lag_overlap and frame_len is not None:
             overlaps = frame_len - np.abs(lags)
@@ -415,17 +416,19 @@ def gcc_pairs(
 # ============================================================
 
 def extract_subband_tdoas_gccpairs(
-    signalsSTFT,      # (M, F, T)
-    W,                # (n_bands, F)
-    iu, ju,           # arrays of mic-pair indices
+    signalsSTFT,
+    W,
+    iu,
+    ju,
     maxTDOA,
     nfft,
     frameSize,
     B=None,
-    beta=1.0,
+    beta=0.8,
     weighting="beta",
     normalize_lag_overlap=True,
     abs_val=True,
+    valid_mask=None,   # (P, B, T) boolean mask
 ):
     """
     Extract local TDOA observations (tau) per pair from sub-band GCC maxima.
@@ -464,20 +467,14 @@ def extract_subband_tdoas_gccpairs(
         Lag axis (samples) returned by gcc_pairs.
     """
     M, F, T = signalsSTFT.shape
-    iu = np.asarray(iu, dtype=int)
-    ju = np.asarray(ju, dtype=int)
-
-    if W is None:
-        W = np.ones((1, F), dtype=np.float32)
-
     P = len(iu)
     n_bands = W.shape[0]
 
     T_use = T if B is None else min(int(B), T)
 
-    obs_tau = [[] for _ in range(P)]    # raw lag observations (samples)
-    obs_band = [[] for _ in range(P)]   # band index for each observation
-    obs_frame = [[] for _ in range(P)]  # frame index for each observation
+    obs_tau = [[] for _ in range(P)]
+    obs_band = [[] for _ in range(P)]
+    obs_frame = [[] for _ in range(P)]
 
     lags_last = None
 
@@ -485,12 +482,21 @@ def extract_subband_tdoas_gccpairs(
         Xt = signalsSTFT[:, :, t].astype(np.complex64)
 
         for b in range(n_bands):
+            # Select only active pairs for this (band, frame)
+            if valid_mask is None:
+                active_idx = np.arange(P)
+            else:
+                active_idx = np.where(valid_mask[:, b, t])[0]
+
+            if active_idx.size == 0:
+                continue
+
             Xb = Xt * W[b][None, :]
 
             gcc, lags = gcc_pairs(
                 Xb,
-                iu,
-                ju,
+                iu[active_idx],
+                ju[active_idx],
                 tdoa_max=maxTDOA,
                 beta=beta,
                 ifft=True,
@@ -501,19 +507,18 @@ def extract_subband_tdoas_gccpairs(
                 abs_val=abs_val,
             )
 
-            # argmax lag per pair
             kmax = np.argmax(gcc, axis=-1)
-            taus = lags[kmax]  # integer lags in samples
+            taus = lags[kmax]
 
-            for p in range(P):
-                obs_tau[p].append(int(taus[p]))
+            for local_idx, p in enumerate(active_idx):
+                obs_tau[p].append(int(taus[local_idx]))
                 obs_band[p].append(int(b))
                 obs_frame[p].append(int(t))
 
             lags_last = lags
 
     if lags_last is None:
-        lags_last = np.arange(-maxTDOA, maxTDOA, dtype=int)
+        lags_last = np.arange(-maxTDOA, maxTDOA + 1)
 
     return obs_tau, obs_band, obs_frame, lags_last
 
@@ -528,10 +533,9 @@ def extract_subband_tdoas_windowed_search(
     hop,
     *,
     B=None,
+    force_last_frame=True,
     valid_mask=None,   # (P, BANDS, T)
     taper_hz=0.0,
-    normalize=True,
-    abs_val=True,
     global_max_tdoa=None,
 ):
     """
@@ -596,7 +600,13 @@ def extract_subband_tdoas_windowed_search(
     if N < frameSize:
         raise ValueError("frameSize is longer than the signals")
 
-    n_frames_total = 1 + (N - frameSize) // hop
+    frame_starts = list(range(0, max(1, N - frameSize + 1), hop))
+    if force_last_frame:
+        last_start = max(0, N - frameSize)
+        if len(frame_starts) == 0 or frame_starts[-1] != last_start:
+            frame_starts.append(last_start)
+
+    n_frames_total = len(frame_starts)
     T_use = n_frames_total if B is None else min(int(B), n_frames_total)
 
     if global_max_tdoa is None:
@@ -610,7 +620,7 @@ def extract_subband_tdoas_windowed_search(
     X_full = np.fft.rfft(signals, axis=1)
     freqs_full = np.fft.rfftfreq(N, d=1.0 / fs)
 
-    win = np.hanning(frameSize).astype(np.float32)
+    # win = np.hanning(frameSize).astype(np.float32)
 
     for b, (f_lo, f_hi) in enumerate(band_ranges_hz):
         mask = build_fullband_rfft_mask(freqs_full, f_lo, f_hi, taper_hz=taper_hz)
@@ -621,7 +631,7 @@ def extract_subband_tdoas_windowed_search(
         xb = np.fft.irfft(Xb, n=N, axis=1).astype(np.float32)
 
         for t in range(T_use):
-            s = t * hop
+            s = frame_starts[t]
             e = s + frameSize
 
             if valid_mask is None:
@@ -637,12 +647,23 @@ def extract_subband_tdoas_windowed_search(
                 j = int(ju[p])
                 maxlag = int(pair_max_tdoa[p])
 
-                x_ref = xb[i, s:e]
+                # if s - maxlag < 0 or e + maxlag > N:
+                #     continue
 
+                # Use the full lag range when available, but do not discard border
+                # frames. Near the beginning/end, clamp the search interval to the
+                # available signal. `fast_xcorr_short_in_long` will then return only
+                # the feasible lags inside [-maxlag, +maxlag].
+                x_ref = xb[i, s:e]
                 search_start = max(0, s - maxlag)
                 search_end = min(N, e + maxlag)
-                y_search = xb[j, search_start:search_end]
 
+                # If the available search interval is shorter than the reference
+                # window, no valid sliding correlation can be computed.
+                if search_end - search_start < frameSize:
+                    continue
+
+                y_search = xb[j, search_start:search_end]
                 lag_min = search_start - s
 
                 # scores, lags_local = _xcorr_curve_short_in_long(
@@ -663,8 +684,25 @@ def extract_subband_tdoas_windowed_search(
                 if scores.size == 0:
                     continue
 
-                k = int(np.argmax(np.abs(scores)))
+
+                k = int(np.argmax(scores))
                 tau_hat = -int(lags_local[k])
+
+                # Avoid border biased peaks
+                # guard = 5
+                # if tau_hat < -maxlag + guard or tau_hat > maxlag - guard:
+                #     continue
+
+                # peak = scores[k]
+                # median = np.median(scores)
+                # mad = np.median(np.abs(scores - median)) + 1e-12
+                # prominence = (peak - median) / mad
+                # min_corr = 0.1
+                # min_prominence = 2.0
+                # if peak < min_corr:
+                #     continue
+                # if prominence < min_prominence:
+                #     continue
 
                 obs_tau[p].append(tau_hat)
                 obs_band[p].append(int(b))
@@ -840,6 +878,8 @@ def build_pair_band_reliability_mask(
     energy_threshold_mode="percentile",
     energy_percentile=50.0,
     energy_rel_factor=1.5,
+    energy_snr_db=6.0,
+    noise_percentile=20.0,
     coherence_threshold_mode="percentile",
     coherence_percentile=50.0,
     coherence_rel_factor=1.0,
@@ -870,12 +910,23 @@ def build_pair_band_reliability_mask(
           - "min"       : conservative, requires both mics to have energy
           - "geom_mean" : softer than min
           - "mean"      : least conservative
-    energy_threshold_mode : {"percentile", "median_rel"}
-        Thresholding mode for pair energy across time, separately for each (pair, band).
+    energy_threshold_mode : {"percentile", "median_rel", "global_percentile", "band_snr_db"}
+        Thresholding mode for pair energy.
+        - "percentile" computes a separate threshold over time for each (pair, band).
+        - "median_rel" computes rel_factor * median over time for each (pair, band).
+        - "global_percentile" computes one global threshold over all pairs, bands, and frames.
+        - "band_snr_db" estimates a per-(pair, band) noise floor and keeps frames above it by
+          `energy_snr_db` dB.
     energy_percentile : float
         Percentile used if energy_threshold_mode="percentile".
     energy_rel_factor : float
         Factor used if energy_threshold_mode="median_rel".
+    energy_snr_db : float
+        Minimum energy above the estimated band noise floor, in dB, used if
+        energy_threshold_mode="band_snr_db".
+    noise_percentile : float
+        Percentile used to estimate the noise floor over time for each (pair, band), used if
+        energy_threshold_mode="band_snr_db".
     coherence_threshold_mode : {"percentile", "median_rel"}
         Thresholding mode for pair coherence across time, separately for each (pair, band).
     coherence_percentile : float
@@ -925,9 +976,8 @@ def build_pair_band_reliability_mask(
     mag2 = np.abs(signalsSTFT) ** 2
 
     # Band energy per microphone: (M, B, T)
-    band_energy_mic = np.einsum("bf,mft->mbt", W, mag2, optimize=True)
-
-    # Pair-band energy: (P, B, T)
+    W_energy = W ** 2
+    band_energy_mic = np.einsum("bf,mft->mbt", W_energy, mag2, optimize=True)
     Ei = band_energy_mic[iu]
     Ej = band_energy_mic[ju]
 
@@ -945,7 +995,7 @@ def build_pair_band_reliability_mask(
     Xi = signalsSTFT[iu]                      # (P, F, T)
     Xj = signalsSTFT[ju]                      # (P, F, T)
     cross = Xi * np.conj(Xj)                  # (P, F, T)
-    cross_band = np.einsum("bf,pft->pbt", W, cross, optimize=True)
+    cross_band = np.einsum("bf,pft->pbt", W_energy, cross, optimize=True)
     pair_coherence = (np.abs(cross_band) ** 2) / np.maximum(Ei * Ej, eps)
     pair_coherence = np.clip(pair_coherence, 0.0, 1.0)
 
@@ -954,6 +1004,11 @@ def build_pair_band_reliability_mask(
             return np.percentile(x, percentile_value, axis=2)
         elif mode == "median_rel":
             return rel_factor_value * np.median(x, axis=2)
+        elif mode == "global_percentile":
+            return np.percentile(x, percentile_value)
+        elif mode == "band_snr_db":
+            noise_floor = np.percentile(x, noise_percentile, axis=2)
+            return noise_floor * (10.0 ** (energy_snr_db / 10.0))
         else:
             raise ValueError(f"Unknown threshold mode: {mode}")
 
@@ -970,16 +1025,33 @@ def build_pair_band_reliability_mask(
         coherence_rel_factor,
     )
 
-    energy_mask = pair_energy >= (energy_thresholds[:, :, None] + eps)
-    coherence_mask = pair_coherence >= (coherence_thresholds[:, :, None] + eps)
+    if np.ndim(energy_thresholds) == 0:
+        energy_mask = pair_energy >= energy_thresholds
+    else:
+        energy_mask = pair_energy >= energy_thresholds[:, :, None]
+
+    if np.ndim(coherence_thresholds) == 0:
+        coherence_mask = pair_coherence >= coherence_thresholds
+    else:
+        coherence_mask = pair_coherence >= coherence_thresholds[:, :, None]
 
     combine_mode = combine_mode.lower()
     if combine_mode == "and":
         valid_mask = energy_mask & coherence_mask
         score = None
     elif combine_mode == "score":
-        energy_norm = pair_energy / np.maximum(energy_thresholds[:, :, None], eps)
-        coherence_norm = pair_coherence / np.maximum(coherence_thresholds[:, :, None], eps)
+        if np.ndim(energy_thresholds) == 0:
+            energy_denom = np.maximum(energy_thresholds, eps)
+        else:
+            energy_denom = np.maximum(energy_thresholds[:, :, None], eps)
+
+        if np.ndim(coherence_thresholds) == 0:
+            coherence_denom = np.maximum(coherence_thresholds, eps)
+        else:
+            coherence_denom = np.maximum(coherence_thresholds[:, :, None], eps)
+
+        energy_norm = pair_energy / energy_denom
+        coherence_norm = pair_coherence / coherence_denom
         score = score_alpha * energy_norm + (1.0 - score_alpha) * coherence_norm
         valid_mask = score >= 1.0
     else:
@@ -1005,7 +1077,6 @@ def matching_pursuit_tdoa(
     L,                  # number of bins (len(y))
     QN, QW,             # odd widths (in bins) for narrow & wide atoms
     t_min, t_max,       # TDOA range covered by the histogram
-    verbose=False
 ):
     """
     Matching pursuit on a linear TDOA histogram over [t_min, t_max], using the
@@ -1054,7 +1125,6 @@ def matching_pursuit_tdoa(
     tdoas_hat, betas = [], []
     residual = y.copy()
 
-    traces = {"a_list": [], "i_star": [], "beta": [], "y_snapshots": [residual.copy()]}
 
     def rms(x):
         x = np.asarray(x, dtype=float)
@@ -1068,22 +1138,20 @@ def matching_pursuit_tdoa(
         # Same correlation logic as matching_pursuit_tdoa_maxSources
         pad = int(QW)
         res_padded = np.pad(residual, pad, mode="reflect")
+
         a_full = np.correlate(res_padded, cN, mode="same")
         a = a_full[pad:pad + L]
-        traces["a_list"].append(a.copy())
-
         if not np.any(np.isfinite(a)):
             break
-
         i_star = int(np.argmax(a))
-        traces["i_star"].append(i_star)
+        # i_star = int(np.argmax(residual))
+        # correlation at i_star
+        # a_star = float(np.dot(residual, _shift_atom_linear(cN, i_star - L // 2)))
 
         tdoa_hat = t_min + i_star * span / L
-        beta_j = float(a[i_star] / (E_CN + 1e-12))
-        traces["beta"].append(beta_j)
 
-        if verbose:
-            print(f"[j={j}] i*={i_star}, TDOA={tdoa_hat:.6f}, a[i*]={a[i_star]:.4f}, beta={beta_j:.4f}")
+        beta_j = float(a[i_star] / (E_CN + 1e-12))
+        # beta_j = float(a_star / (E_CN + 1e-12))
 
         # Automatic stopping rule: compare local peak RMS against residual background.
         half_w = max(1, QW // 2)
@@ -1100,25 +1168,482 @@ def matching_pursuit_tdoa(
         noise_rms = rms(noise_vals) if noise_vals.size > 0 else 1e-12
         snr_rms = peak_rms / (noise_rms + 1e-12)
 
-        if verbose:
-            print(f"  peak_rms={peak_rms:.4g}, noise_rms={noise_rms:.4g}, ratio={snr_rms:.2f}")
-
         if j == 1:
             a1_max = a[i_star]
+        # if j == 1:
+        #     a1_max = a_star
 
-        if snr_rms < 3.0 and a[i_star] / (a1_max + 1e-12) < 0.2:
-            break
-        # if a[i_star] / (a1_max + 1e-12) < 0.2:
+        # if snr_rms < 3.0 and a[i_star] / (a1_max + 1e-12) < 0.2:
         #     break
+        # if snr_rms < 3.0 and a[i_star] / (a1_max + 1e-12) < 0.2:
+        #     break
+        relative_height = a[i_star] / (a1_max + 1e-12)
+        if j > 1:
+            if relative_height < 0.2 or snr_rms < 2.0:
+                break
+        #
+        # if a_star / (a1_max + 1e-12) < 0.2:
+        #     break
+
         # Same residual update logic as matching_pursuit_tdoa_maxSources
         cW_shift = _shift_atom_linear(cW, i_star - L // 2)
+        # mask = cW_shift > 0
+        # residual[mask] = np.maximum(residual[mask] - cW_shift[mask], np.min(residual))
         residual = np.maximum(residual - cW_shift, 0.0)
 
-        traces["y_snapshots"].append(residual.copy())
 
         tdoas_hat.append(tdoa_hat)
         betas.append(beta_j)
         j += 1
 
-    debug = traces if verbose else None
-    return np.asarray(tdoas_hat), np.asarray(betas), residual, debug
+    return np.asarray(tdoas_hat), np.asarray(betas), residual
+
+def smooth_source_maps(
+    projected_maps,
+    freq_sigma=1.0,
+    time_sigma=1.0,
+    *,
+    core_gain=1.0,
+    context_gain=0.35,
+    background_floor=0.0,
+    normalize_peak=True,
+    context_mode="gaussian",
+):
+    """
+    Add soft context around projected source maps while preserving the original
+    cluster-assigned regions.
+
+    This is different from simple smoothing. The original projected map is kept as
+    the hard/core evidence, and a blurred copy is added only as nearby context:
+
+        output = core_gain * original + context_gain * blurred(original)
+
+    Optionally, `background_floor` can add a small nonzero value everywhere so that
+    unsupported TF bins are not forced exactly to zero after mask normalization.
+
+    Parameters
+    ----------
+    projected_maps : list of (F, T) ndarrays
+        One projected source-support map per source.
+    freq_sigma, time_sigma : float
+        Gaussian std in frequency/time bins for the context blur.
+        If both are <= 0, no context is added.
+    core_gain : float
+        Weight of the original cluster-assigned regions. Use 1.0 to keep them.
+    context_gain : float
+        Weight of the blurred context added around the original regions.
+        Larger values make masks bleed more into nearby TF bins.
+    background_floor : float
+        Small fraction of the map peak added everywhere. For example 0.01 keeps
+        a weak 1% floor instead of forcing unsupported regions to zero.
+        Use 0.0 to keep unsupported regions exactly zero.
+    normalize_peak : bool
+        If True, each output map is normalized to max=1 when possible.
+    context_mode : {"gaussian", "extend"}
+        How to create the context map.
+        - "gaussian": blurred context using Gaussian kernels.
+        - "extend": hard extension/dilation by approximately freq_sigma and
+          time_sigma bins, without Gaussian decay.
+
+    Returns
+    -------
+    contextual_maps : list of (F, T) ndarrays
+    """
+    projected_maps = [np.asarray(m, dtype=np.float32) for m in projected_maps]
+    if len(projected_maps) == 0:
+        return []
+
+    if core_gain < 0 or context_gain < 0:
+        raise ValueError("core_gain and context_gain must be >= 0")
+    if background_floor < 0:
+        raise ValueError("background_floor must be >= 0")
+
+    context_mode = str(context_mode).lower()
+    if context_mode not in ("gaussian", "extend"):
+        raise ValueError("context_mode must be 'gaussian' or 'extend'")
+
+    def _gaussian_kernel1d(sigma):
+        sigma = float(sigma)
+        if sigma <= 0:
+            return np.array([1.0], dtype=np.float32)
+        radius = max(1, int(np.ceil(3.0 * sigma)))
+        x = np.arange(-radius, radius + 1, dtype=np.float32)
+        k = np.exp(-0.5 * (x / sigma) ** 2)
+        # Energy-normalize the kernel. Peak-normalization makes the total blur
+        # energy grow with sigma, so context_gain becomes sigma-dependent and
+        # hard to interpret.
+        k /= (np.sum(k) + 1e-12)
+        return k.astype(np.float32)
+
+    def _blur_map(x):
+        kf = _gaussian_kernel1d(freq_sigma)
+        kt = _gaussian_kernel1d(time_sigma)
+        pad_f = len(kf) // 2
+        pad_t = len(kt) // 2
+
+        y = x.astype(np.float32, copy=True)
+
+        if len(kf) > 1:
+            ypad = np.pad(y, ((pad_f, pad_f), (0, 0)), mode="reflect")
+            y = np.apply_along_axis(lambda v: np.convolve(v, kf, mode="valid"), axis=0, arr=ypad)
+
+        if len(kt) > 1:
+            ypad = np.pad(y, ((0, 0), (pad_t, pad_t)), mode="reflect")
+            y = np.apply_along_axis(lambda v: np.convolve(v, kt, mode="valid"), axis=1, arr=ypad)
+
+        return np.maximum(y, 0.0).astype(np.float32, copy=False)
+
+    def _extend_map(x):
+        """
+        Hard-extend/dilate a support map by freq_sigma and time_sigma bins.
+
+        Unlike _blur_map, this does not create Gaussian decay. Every bin inside
+        the rectangular neighborhood of an active/core bin receives the local
+        maximum support value found in that neighborhood.
+        """
+        rf = max(0, int(np.ceil(float(freq_sigma))))
+        rt = max(0, int(np.ceil(float(time_sigma))))
+
+        if rf == 0 and rt == 0:
+            return x.astype(np.float32, copy=True)
+
+        x = np.maximum(x, 0.0).astype(np.float32, copy=False)
+        y = np.zeros_like(x, dtype=np.float32)
+
+        F, T = x.shape
+        active_f, active_t = np.nonzero(x > 0.0)
+
+        for f, t in zip(active_f, active_t):
+            f0 = max(0, f - rf)
+            f1 = min(F, f + rf + 1)
+            t0 = max(0, t - rt)
+            t1 = min(T, t + rt + 1)
+            y[f0:f1, t0:t1] = np.maximum(y[f0:f1, t0:t1], x[f, t])
+
+        return y.astype(np.float32, copy=False)
+
+    # Bins with original support from any source. The background floor should
+    # only fill bins unsupported by all sources, not the core region of this or
+    # another source.
+    core_stack = np.stack([np.maximum(m, 0.0) for m in projected_maps], axis=0)
+    any_source_support = np.any(core_stack > 0.0, axis=0)
+    unsupported_by_all_sources = ~any_source_support
+    contextual_maps = []
+    for m in projected_maps:
+        core = np.maximum(m, 0.0).astype(np.float32, copy=False)
+
+        if freq_sigma <= 0 and time_sigma <= 0:
+            context = np.zeros_like(core, dtype=np.float32)
+        elif context_mode == "gaussian":
+            context = _blur_map(core)
+        elif context_mode == "extend":
+            context = _extend_map(core)
+        else:
+            raise RuntimeError(f"Unexpected context_mode: {context_mode}")
+
+        out = core_gain * core + context_gain * context
+
+        peak = float(np.max(out)) if out.size else 0.0
+        if background_floor > 0 and peak > 0:
+            out = out.copy()
+            out[unsupported_by_all_sources] += background_floor * peak
+
+        if normalize_peak:
+            peak = float(np.max(out)) if out.size else 0.0
+            if peak > 0:
+                out = out / peak
+
+        contextual_maps.append(np.maximum(out, 0.0).astype(np.float32, copy=False))
+
+    return contextual_maps
+
+
+def build_soft_masks_from_projected_maps(
+    projected_maps,
+    eps=1e-8,
+    power=1.0,
+    *,
+    unsupported_mode="zero",
+    unsupported_value=0.0,
+):
+    """
+    Convert projected source-support maps into normalized soft masks.
+
+    Parameters
+    ----------
+    projected_maps : list of (F, T) ndarrays
+        One nonnegative map per source, all on the same STFT grid.
+    eps : float
+        Numerical stabilizer.
+    power : float
+        Optional exponent applied before normalization.
+        - power = 1.0 : standard soft masks
+        - power < 1.0 : softer masks with more fade into nearby TF regions
+        - power > 1.0 : sharper masks, closer to hard assignment
+    unsupported_mode : {"zero", "uniform", "value"}
+        How to treat TF bins where all source maps are zero:
+        - "zero"    : all source masks remain zero there.
+        - "uniform" : unsupported bins are split equally across sources.
+        - "value"   : unsupported bins are set to `unsupported_value` for every source.
+    unsupported_value : float
+        Value used when unsupported_mode="value".
+
+    Returns
+    -------
+    soft_masks : list of (F, T) ndarrays
+        Soft masks that sum to ~1 across sources at each supported TF bin.
+    """
+    projected_maps = [np.maximum(np.asarray(m, dtype=np.float32), 0.0) for m in projected_maps]
+    if len(projected_maps) == 0:
+        return []
+
+    if power <= 0:
+        raise ValueError("power must be > 0")
+
+    # stack0 = np.stack(projected_maps, axis=0)
+    # unsupported = np.sum(stack0, axis=0) <= eps
+    # stack = np.maximum(stack0, 0.0)
+
+    stack = np.stack(projected_maps, axis=0)  # (S, F, T)
+    if power != 1.0:
+        stack = np.power(stack + eps, power)
+        # stack = np.power(stack, power)
+
+
+    denom = np.sum(stack, axis=0, keepdims=True)
+    soft = stack / (denom + eps)
+
+    # soft[:, unsupported] = 0.0
+
+    unsupported = denom[0] <= eps
+    unsupported_mode = unsupported_mode.lower()
+
+    if unsupported_mode == "zero":
+        soft[:, unsupported] = 0.0
+    elif unsupported_mode == "uniform":
+        soft[:, unsupported] = 1.0 / float(soft.shape[0])
+    elif unsupported_mode == "value":
+        if unsupported_value < 0:
+            raise ValueError("unsupported_value must be >= 0")
+        soft[:, unsupported] = float(unsupported_value)
+    else:
+        raise ValueError(f"Unknown unsupported_mode: {unsupported_mode}")
+
+    return [soft[s].astype(np.float32, copy=False) for s in range(soft.shape[0])]
+
+
+def separate_sources_with_soft_masks(
+    signal,
+    tdoas,
+    fs,
+    soft_masks,
+    *,
+    nperseg,
+    noverlap,
+    nfft,
+):
+    """
+    Reconstruct one time-domain signal per source from a reference signal and soft TF masks.
+    """
+    from scipy.signal import stft, istft
+
+    signal = np.asarray(signal, dtype=np.float32)
+    if len(soft_masks) == 0:
+        return [], None
+
+    _, _, Zxx = stft(
+        signal,
+        fs=fs,
+        nperseg=nperseg,
+        noverlap=noverlap,
+        nfft=nfft,
+        boundary=None,
+        padded=False,
+    )
+
+    separated_signals = []
+    for sid, mask in enumerate(soft_masks):
+        mask = np.asarray(mask, dtype=np.float32)
+        if mask.shape != Zxx[0].shape:
+            raise ValueError(
+                f"Mask {sid} has shape {mask.shape}, but reference STFT has shape {Zxx.shape}"
+            )
+
+        # Get closest mic based on TDOA, and apply the mask to that mic's STFT.
+        if tdoas is not None:
+            tdoa = tdoas[sid]
+            if tdoa < 0:
+                mic_idx = 0
+            else:
+                mic_idx = 1
+            Zxx_ref = Zxx[mic_idx]
+        Z_masked = Zxx_ref * mask
+        _, x_rec = istft(
+            Z_masked,
+            fs=fs,
+            nperseg=nperseg,
+            noverlap=noverlap,
+            nfft=nfft,
+            input_onesided=True,
+            boundary=False,
+        )
+        separated_signals.append(np.asarray(x_rec, dtype=np.float32))
+
+    return separated_signals, Zxx
+
+def _maad_roi_mask_from_signal(
+        x,
+        fs,
+        nperseg,
+        noverlap,
+        dB_max=96,
+        bin_std=8,
+        bin_per=0.5,
+        smooth_std=0.5,
+        min_roi=25,
+        max_roi=None,
+):
+    """
+    Compute a scikit-maad ROI mask from one waveform.
+
+    Returns
+    -------
+    roi_mask : bool array, shape (freq_bins, frames)
+        True where pixels belong to selected ROIs.
+    tn : ndarray
+        Time vector returned by maad.sound.spectrogram.
+    fn : ndarray
+        Frequency vector returned by maad.sound.spectrogram.
+    ext : tuple
+        Extent returned by maad.sound.spectrogram.
+    Sxx_db : ndarray
+        Original dB spectrogram, useful for diagnostics.
+    im_rois : ndarray
+        Integer ROI label image returned by maad.rois.select_rois.
+    df_rois : pandas.DataFrame
+        ROI table returned by maad.rois.select_rois.
+    """
+    Sxx_power, tn, fn, ext = sound.spectrogram(
+        x=x,
+        fs=fs,
+        nperseg=nperseg,
+        noverlap=noverlap,
+    )
+
+    Sxx_db = power2dB(Sxx_power) + dB_max
+
+    Sxx_power_noNoise = sound.median_equalizer(
+        Sxx=Sxx_power,
+        display=False,
+    )
+    Sxx_db_noNoise = power2dB(Sxx_power_noNoise)
+
+    Sxx_db_noNoise_smooth = sound.smooth(
+        Sxx=Sxx_db_noNoise,
+        std=smooth_std,
+        display=False,
+        savefig=None,
+    )
+
+    im_mask = rois.create_mask(
+        im=Sxx_db_noNoise_smooth,
+        mode_bin="relative",
+        bin_std=bin_std,
+        bin_per=bin_per,
+        verbose=False,
+        display=False,
+    )
+
+    im_rois, df_rois = rois.select_rois(
+        im_bin=im_mask,
+        min_roi=min_roi,
+        max_roi=max_roi,
+        display=False,
+    )
+
+    roi_mask = im_rois > 0
+    return roi_mask, tn, fn, ext, Sxx_db, im_rois, df_rois
+
+
+def build_maad_roi_valid_mask_from_signals(
+        signals_win,
+        fs,
+        Omega_list,
+        iu,
+        ju,
+        nfft_alg,
+        hop_alg,
+        nperseg_maad=1024,
+        noverlap_maad=512,
+        dB_max=96,
+        bin_std=8,
+        bin_per=0.5,
+        smooth_std=0.5,
+        min_roi=25,
+        max_roi=None,
+        pair_mode="min",
+):
+    """
+    Build valid_mask[pair, band, alg_frame] using scikit-maad ROIs.
+
+    scikit-maad ROIs are computed on a shorter visualization-like STFT grid
+    and then projected onto the algorithmic sub-band/time grid used by the
+    TDOA extractor.
+    """
+    n_pairs = len(iu)
+    n_bands = len(Omega_list)
+    n_frames_alg = 1 + max(0, (signals_win.shape[1] - nfft_alg) // hop_alg)
+    valid_mask = np.zeros((n_pairs, n_bands, n_frames_alg), dtype=bool)
+
+    roi_masks = []
+    for m in range(signals_win.shape[0]):
+        roi_mask_m, tn, fn, _, _, _, _ = _maad_roi_mask_from_signal(
+            x=signals_win[m],
+            fs=fs,
+            nperseg=nperseg_maad,
+            noverlap=noverlap_maad,
+            dB_max=dB_max,
+            bin_std=bin_std,
+            bin_per=bin_per,
+            smooth_std=smooth_std,
+            min_roi=min_roi,
+            max_roi=max_roi,
+        )
+        roi_masks.append(roi_mask_m)
+
+    roi_masks = np.asarray(roi_masks, dtype=bool)
+
+    # Map algorithmic frame centers to maad/STFT frame indices.
+    maad_hop = nperseg_maad - noverlap_maad
+    frame_centers_alg = np.arange(n_frames_alg) * hop_alg + (nfft_alg / 2.0)
+    frame_idx_maad = np.rint((frame_centers_alg - (nperseg_maad / 2.0)) / maad_hop).astype(int)
+    frame_idx_maad = np.clip(frame_idx_maad, 0, roi_masks.shape[2] - 1)
+
+    # Map algorithmic frequency bins to maad frequency bins.
+    freq_res_alg = fs / float(nfft_alg)
+    freq_res_maad = fs / float(nperseg_maad)
+
+    for p, (i, j) in enumerate(zip(iu, ju)):
+        if pair_mode == "min":
+            pair_roi_mask = roi_masks[int(i)] & roi_masks[int(j)]
+        elif pair_mode == "max":
+            pair_roi_mask = roi_masks[int(i)] | roi_masks[int(j)]
+        elif pair_mode == "reference_i":
+            pair_roi_mask = roi_masks[int(i)]
+        elif pair_mode == "reference_j":
+            pair_roi_mask = roi_masks[int(j)]
+        else:
+            raise ValueError(f"Unknown pair_mode: {pair_mode}")
+
+        for b, omega_idx in enumerate(Omega_list):
+            freqs_band = np.asarray(omega_idx, dtype=float) * freq_res_alg
+            maad_freq_idx = np.rint(freqs_band / freq_res_maad).astype(int)
+            maad_freq_idx = np.clip(maad_freq_idx, 0, pair_roi_mask.shape[0] - 1)
+            maad_freq_idx = np.unique(maad_freq_idx)
+
+            valid_mask[p, b, :] = np.any(
+                pair_roi_mask[np.ix_(maad_freq_idx, frame_idx_maad)],
+                axis=0,
+            )
+
+    return valid_mask

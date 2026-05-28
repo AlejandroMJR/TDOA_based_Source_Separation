@@ -3,7 +3,8 @@ import glob
 import numpy as np
 import matplotlib.pyplot as plt
 from association import peak_band_vector
-from scipy.signal import stft
+from scipy.signal import stft, spectrogram
+
 
 # ============================================================
 # File / folder utilities
@@ -277,7 +278,7 @@ def plot_tdoa_peak_band_histograms_pairs(
     unassigned_color="0.75",
 ):
     """
-    Plot band-support histograms for peaks from three microphone pairs (3 columns).
+    Plot band-support histograms for peaks from two microphone pairs (2 columns).
 
     Coloring
     --------
@@ -328,7 +329,7 @@ def plot_tdoa_peak_band_histograms_pairs(
         fig_w = 20
         fig_h = max(9, 3.6 * n_rows)
         fig, axes = plt.subplots(
-            n_rows, 3,
+            n_rows, 2,
             figsize=(fig_w, fig_h),
             sharex=True,
             sharey=True,
@@ -338,7 +339,6 @@ def plot_tdoa_peak_band_histograms_pairs(
             axes = np.array([axes])
 
         # Cluster coloring
-        peak2cid = build_peak_cluster_map(sources) if sources is not None else {}
         peak2cid = build_peak_cluster_map(sources) if sources is not None else {}
         cid2color = build_cluster_color_map(sources, cmap_name=("tab10" if len(sources or []) <= 10 else "tab20"))
 
@@ -377,16 +377,16 @@ def plot_tdoa_peak_band_histograms_pairs(
 
         # Column titles
         axes[0, 0].set_title(f"Pair {pair_left}")
-        axes[0, 2].set_title(f"Pair {pair_right}")
+        axes[0, 1].set_title(f"Pair {pair_right}")
 
         # x labels only at bottom row
-        for c in range(3):
+        for c in range(2):
             axes[-1, c].set_xlabel(x_label)
 
         # Reduce x tick clutter for band indices
         if band_freqs is None:
             ticks = np.arange(0, n_bands, tick_step)
-            for c in range(3):
+            for c in range(2):
                 axes[-1, c].set_xticks(ticks)
 
     return fig
@@ -401,11 +401,28 @@ def plot_tdoa_peak_band_histograms_pairs_windowed(
     base_font=24,
     tick_step=15,
 ):
+    """
+    Plot pair-band peak support for one local history window.
+
+    This wrapper is for the two-microphone separation case, where the pipeline
+    uses two reciprocal pair entries, e.g. (0,1) and (1,0). In the windowed
+    pipeline, source members may use pair keys like (0,1,win_idx) for TF-map
+    projection. This function converts them back to plain pair keys before
+    calling plot_tdoa_peak_band_histograms_pairs().
+    """
     if win_idx not in tdoas_hat_pairs_by_window:
         return None
 
     tdoas_hat_pairs_win = tdoas_hat_pairs_by_window[win_idx]
     if len(tdoas_hat_pairs_win) == 0:
+        return None
+
+    pair_left = tuple(pair_left[:2])
+    pair_right = tuple(pair_right[:2])
+
+    # Require at least one of the requested pairs. For the normal two-pair
+    # separation visualization, both should be present.
+    if pair_left not in tdoas_hat_pairs_win and pair_right not in tdoas_hat_pairs_win:
         return None
 
     sources_win = []
@@ -415,11 +432,24 @@ def plot_tdoa_peak_band_histograms_pairs_windowed(
 
         src_copy = dict(src)
         members_copy = []
+
         for m in src.get("members", []):
+            if "pair" not in m:
+                continue
+
+            plain_pair = tuple(m["pair"][:2])
+
+            # Keep only members belonging to the two pairs being plotted.
+            if plain_pair not in (pair_left, pair_right):
+                continue
+
             m_copy = dict(m)
-            if "pair" in m_copy and len(m_copy["pair"]) >= 2:
-                m_copy["pair"] = tuple(m_copy["pair"][:2])
+            m_copy["pair"] = plain_pair
             members_copy.append(m_copy)
+
+        # Keep the source only if it contributes to at least one plotted pair.
+        if len(members_copy) == 0:
+            continue
 
         src_copy["members"] = members_copy
         sources_win.append(src_copy)
@@ -622,6 +652,7 @@ def plot_reference_spectrogram(
     noverlap=None,
     nfft=None,
     db_floor=80.0,
+    fmax=None,
     ax=None,
     title=None,
     cmap="gray_r",
@@ -685,6 +716,11 @@ def plot_reference_spectrogram(
     S_db -= S_db.max()
     S_db = np.maximum(S_db, -db_floor)
 
+    if fmax is not None:
+        keep_f = freqs <= fmax
+        freqs = freqs[keep_f]
+        S_db = S_db[keep_f, :]
+
     times = times + t_start  # shift back to global time axis
 
     if ax is None:
@@ -722,6 +758,7 @@ def plot_highres_spectrogram_with_projected_clusters(
     nfft=None,
     alpha=0.5,
     db_floor=80.0,
+    fmax=None,
     title="High-resolution spectrogram with projected source regions",
     cmap="gray_r",
 ):
@@ -759,6 +796,11 @@ def plot_highres_spectrogram_with_projected_clusters(
     S_db -= S_db.max()
     S_db = np.maximum(S_db, -db_floor)
 
+    if fmax is not None:
+        keep_f = freqs <= fmax
+        freqs = freqs[keep_f]
+        S_db = S_db[keep_f, :]
+
     times = times + t_start
 
     fig, ax = plt.subplots(figsize=(14, 6))
@@ -772,6 +814,8 @@ def plot_highres_spectrogram_with_projected_clusters(
     )
 
     n_freq_vis, n_frames_vis = S_db.shape
+    if fmax is not None:
+        projected_maps = [pm[:n_freq_vis, :] for pm in projected_maps]
 
     for cid, freq_map in enumerate(projected_maps):
         if freq_map.shape != (n_freq_vis, n_frames_vis):
@@ -991,3 +1035,70 @@ def gps_to_local(coords):
 
     return np.c_[x, y]
 
+def plot_valid_mask_on_reference_spectrogram(
+    signal_ref,
+    fs,
+    valid_mask,
+    band_ranges_hz,
+    mask_times,
+    nperseg=1024,
+    noverlap=512,
+    nfft=1024,
+    alpha=0.35,
+    fmax=None,
+):
+
+    f, t, S = spectrogram(
+        signal_ref,
+        fs=fs,
+        nperseg=nperseg,
+        noverlap=noverlap,
+        nfft=nfft,
+        mode="magnitude",
+    )
+
+    S_db = 20 * np.log10(S + 1e-12)
+
+    if fmax is not None:
+        keep_f = f <= fmax
+        f = f[keep_f]
+        S_db = S_db[keep_f, :]
+
+    nF, nT = S_db.shape
+    nB, nTm = valid_mask.shape
+
+    mask_full = np.zeros((nF, nTm), dtype=float)
+
+    for b, (f_low, f_high) in enumerate(band_ranges_hz[:nB]):
+        freq_idx = (f >= f_low) & (f < f_high)
+        mask_full[freq_idx, :] = valid_mask[b][None, :]
+
+    fig, ax = plt.subplots(figsize=(14, 6))
+
+    ax.imshow(
+        S_db,
+        origin="lower",
+        aspect="auto",
+        extent=[t[0], t[-1], f[0], f[-1]],
+        cmap="gray_r",
+    )
+
+    overlay = np.ma.masked_where(mask_full <= 0, mask_full)
+
+    ax.imshow(
+        overlay,
+        origin="lower",
+        aspect="auto",
+        extent=[mask_times[0], mask_times[-1], f[0], f[-1]],
+        alpha=alpha,
+        cmap="autumn",
+        interpolation="nearest",
+    )
+
+    ax.set_xlabel("Time [s]")
+    ax.set_ylabel("Frequency [Hz]")
+    ax.set_title("Valid mask over reference spectrogram")
+    plt.tight_layout()
+    plt.show()
+
+    return fig, ax
